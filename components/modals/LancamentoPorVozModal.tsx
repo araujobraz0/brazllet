@@ -33,6 +33,7 @@ import {
   type ContextoFala,
   type FalaInterpretada,
 } from '../../src/utils/fala'
+import { interpretarComIA } from '../../src/utils/ia'
 import {
   explicarErro,
   garantirMicrofone,
@@ -270,8 +271,21 @@ export default function LancamentoPorVozModal({
     item.destino === 'variavel' && item.tipo === 'saida' && !item.categoria
 
   /** Guarda o que a frase tiver dentro. Devolve quantos itens entraram. */
-  const guardar = (frase: string) => {
-    const lidos = interpretarVarias(frase, contextoRef.current)
+  const guardar = async (frase: string): Promise<number> => {
+    let lidos = interpretarVarias(frase, contextoRef.current)
+
+    // O interpretador de casa e instantaneo e gratis, entao vem primeiro. So
+    // quando ele nao acha valor nenhum a IA tenta entender a frase — e se ela
+    // tambem falhar (sem rede, sem Premium), vale o aviso de sempre.
+    if (!lidos.length) {
+      setAviso('Entendendo com a IA…')
+      try {
+        lidos = await interpretarComIA(frase, contextoRef.current)
+      } catch {
+        lidos = []
+      }
+    }
+
     if (!lidos.length) {
       setAviso(`Não achei valor em "${frase.trim()}".`)
       return 0
@@ -358,10 +372,10 @@ export default function LancamentoPorVozModal({
     setOuvindo(false)
   }
 
-  const adicionarEscrito = () => {
+  const adicionarEscrito = async () => {
     if (!texto.trim()) return
     setUltimaFrase(texto)
-    if (guardar(texto)) setTexto('')
+    if (await guardar(texto)) setTexto('')
   }
 
   const remover = (chave: string) => {

@@ -73,6 +73,8 @@ const GLYPHS = {
   escudo: 'shield-checkmark-outline',
   paleta: 'color-palette-outline',
   pessoa: 'person-circle-outline',
+  ia: 'sparkles',
+  enviar: 'send',
 } satisfies Record<string, IoniconName>
 
 export type IconName = keyof typeof GLYPHS

@@ -65,6 +65,7 @@ import type { LaunchFormValues } from '../components/modals/LaunchModal'
 import CardPurchaseModal, { emptyCardPurchaseValues } from '../components/modals/CardPurchaseModal'
 import type { CardPurchaseFormValues } from '../components/modals/CardPurchaseModal'
 import CardSubscriptionModal, { emptyCardSubscriptionValues } from '../components/modals/CardSubscriptionModal'
+import AssistenteIA from '../components/home/AssistenteIA'
 import LancamentoPorVozModal from '../components/modals/LancamentoPorVozModal'
 import { normalizar as normalizarFala, type FalaInterpretada } from '../src/utils/fala'
 import type { CardSubscriptionValues } from '../components/modals/CardSubscriptionModal'
@@ -3633,6 +3634,19 @@ function HomeScreenContent() {
           <Icon name="microfone" size={22} color={theme.primary} />
         </PressableScale>
       ) : null}
+
+      {/* A IA: conversa (escrita ou falada) e organizacao dos nomes. O botao
+          fica acima do aviso de salvamento, que ocupa de 150 a 184. */}
+      <AssistenteIA
+        theme={theme}
+        appData={appData}
+        setAppData={setAppData}
+        chaveAtual={chaveAtual}
+        categorias={categoriasSaidas}
+        bottom={Math.max(insets.bottom, 10) + 194}
+        esconder={algumModalAberto}
+        bloquearSemPremium={bloquearAcaoSemPremium}
+      />
 
       {!algumModalAberto && <View style={[styles.bottomBar, { backgroundColor: theme.card, borderColor: theme.border, bottom: Math.max(insets.bottom, 10) }]}>
         <View style={styles.bottomHalf}>
