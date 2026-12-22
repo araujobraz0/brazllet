@@ -119,6 +119,6 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   textos: { flex: 1, minWidth: 0 },
-  titulo: { fontSize: 14, fontWeight: '800', letterSpacing: -0.2 },
+  titulo: { fontSize: 14, fontWeight: '700', letterSpacing: -0.2 },
   descricao: { fontSize: 11, fontWeight: '500', marginTop: 3, lineHeight: 15 },
 })

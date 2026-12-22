@@ -417,7 +417,7 @@ const styles = StyleSheet.create({
   updateTitle: {
     color: '#12251A',
     fontSize: 20,
-    fontWeight: '900',
+    fontWeight: '800',
     textAlign: 'center',
     marginBottom: 8,
   },
@@ -432,7 +432,7 @@ const styles = StyleSheet.create({
   versionText: {
     color: '#8C9A90',
     fontSize: 12,
-    fontWeight: '700',
+    fontWeight: '600',
     textAlign: 'center',
     marginBottom: 14,
   },
@@ -447,7 +447,7 @@ const styles = StyleSheet.create({
   primaryButtonText: {
     color: '#FFFFFF',
     fontSize: 14,
-    fontWeight: '900',
+    fontWeight: '800',
   },
   secondaryButton: {
     minHeight: 44,
@@ -459,7 +459,7 @@ const styles = StyleSheet.create({
   secondaryButtonText: {
     color: '#1B7A45',
     fontSize: 14,
-    fontWeight: '900',
+    fontWeight: '800',
   },
   disabledButton: {
     opacity: 0.65,

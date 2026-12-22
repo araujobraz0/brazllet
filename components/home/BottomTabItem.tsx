@@ -59,9 +59,9 @@ export default function BottomTabItem({ label, icon, active, theme, onPress }: P
     >
       <Animated.View
         pointerEvents="none"
-        style={[styles.pill, { backgroundColor: theme.accentSoft }, pillStyle]}
+        style={[styles.pill, { backgroundColor: theme.accent }, pillStyle]}
       />
-      <Icon name={icon} size={19} color={active ? theme.primary : theme.muted} />
+      <Icon name={icon} size={21} color={active ? theme.primary : theme.muted} />
       <Animated.Text style={[styles.label, textStyle]} numberOfLines={1}>
         {label}
       </Animated.Text>
@@ -75,18 +75,22 @@ const styles = StyleSheet.create({
     minWidth: 0,
     alignItems: 'center',
     justifyContent: 'center',
-    gap: 2,
-    paddingVertical: 7,
+    gap: 3,
+    paddingVertical: 9,
     paddingHorizontal: 2,
   },
   pill: {
-    ...StyleSheet.absoluteFillObject,
-    borderRadius: 16,
+    position: 'absolute',
+    bottom: 0,
+    alignSelf: 'center',
+    width: 18,
+    height: 3,
+    borderRadius: 2,
   },
   label: {
-    fontSize: 10,
-    fontWeight: '700',
-    letterSpacing: 0.1,
+    fontSize: 10.5,
+    fontWeight: '600',
+    letterSpacing: 0.15,
     lineHeight: 13,
   },
 })

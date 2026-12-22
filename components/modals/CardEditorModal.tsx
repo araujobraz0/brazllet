@@ -208,7 +208,7 @@ const styles = StyleSheet.create({
     marginBottom: 18,
   },
   chip: { width: 26, height: 19, borderRadius: 4, marginBottom: 10 },
-  previaNome: { fontSize: 15, fontWeight: '800', letterSpacing: -0.2 },
+  previaNome: { fontSize: 15, fontWeight: '700', letterSpacing: -0.2 },
   previaLimite: { fontSize: 11, fontWeight: '600', marginTop: 3 },
   previaDatas: { fontSize: 10.5, fontWeight: '600', marginTop: 2 },
 

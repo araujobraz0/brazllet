@@ -31,6 +31,7 @@ import {
 } from 'react-native'
 import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context'
 import { router } from 'expo-router'
+import Svg, { Defs, RadialGradient, Rect, Stop } from 'react-native-svg'
 import * as WebBrowser from 'expo-web-browser'
 
 import { supabase } from '../src/lib/supabase'
@@ -447,6 +448,23 @@ export default function LoginScreen() {
 
   return (
     <SafeAreaView style={styles.safeArea} edges={['top', 'bottom']}>
+      {/* Luz de fundo: dourado em cima, verde embaixo. So decoracao. */}
+      <View style={StyleSheet.absoluteFill} pointerEvents="none">
+        <Svg width="100%" height="100%">
+          <Defs>
+            <RadialGradient id="luzDourada" cx="50%" cy="0%" r="65%">
+              <Stop offset="0" stopColor={theme.accent} stopOpacity={0.22} />
+              <Stop offset="1" stopColor={theme.accent} stopOpacity={0} />
+            </RadialGradient>
+            <RadialGradient id="luzVerde" cx="100%" cy="100%" r="70%">
+              <Stop offset="0" stopColor={theme.green} stopOpacity={0.16} />
+              <Stop offset="1" stopColor={theme.green} stopOpacity={0} />
+            </RadialGradient>
+          </Defs>
+          <Rect width="100%" height="100%" fill="url(#luzVerde)" />
+          <Rect width="100%" height="100%" fill="url(#luzDourada)" />
+        </Svg>
+      </View>
       <KeyboardAvoidingView
         style={styles.flex}
         behavior={Platform.OS === 'ios' ? 'padding' : undefined}
@@ -695,7 +713,7 @@ const criarEstilos = (theme: Tema) =>
   StyleSheet.create({
     safeArea: { flex: 1, backgroundColor: theme.background },
     flex: { flex: 1 },
-    rolagem: { flexGrow: 1, paddingHorizontal: 20, paddingTop: 6, justifyContent: 'center' },
+    rolagem: { flexGrow: 1, paddingHorizontal: 22, paddingTop: 6, justifyContent: 'center' },
 
     topoLinha: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
     circulo: {
@@ -711,41 +729,41 @@ const criarEstilos = (theme: Tema) =>
     circuloVazio: { width: 40, height: 40 },
 
     hero: { alignItems: 'center', marginTop: 6, marginBottom: 18 },
-    logo: { width: 78, height: 78 },
-    marca: { fontSize: 32, fontWeight: '900', letterSpacing: -1.2, marginTop: 2 },
+    logo: { width: 84, height: 84 },
+    marca: { fontSize: 36, fontWeight: '700', letterSpacing: -1.6, marginTop: 4 },
     marcaVerde: { color: theme.primary },
     marcaDourada: { color: theme.accent },
     assinatura: {
       fontSize: 11,
-      fontWeight: '800',
+      fontWeight: '700',
       color: theme.muted,
-      letterSpacing: 1.4,
+      letterSpacing: 2.6,
       textTransform: 'uppercase',
-      marginTop: 5,
+      marginTop: 7,
     },
 
     cartao: {
       backgroundColor: theme.card,
-      borderRadius: 26,
+      borderRadius: 34,
       borderWidth: 1,
       borderColor: theme.border,
-      padding: 18,
-      shadowColor: theme.shadow,
+      padding: 24,
+      shadowColor: theme.shadowStrong,
       shadowOpacity: 1,
-      shadowRadius: 22,
-      shadowOffset: { width: 0, height: 10 },
-      elevation: 3,
+      shadowRadius: 44,
+      shadowOffset: { width: 0, height: 20 },
+      elevation: 8,
     },
 
     abas: {
       flexDirection: 'row',
       gap: 4,
       padding: 4,
-      borderRadius: 16,
+      borderRadius: 999,
       backgroundColor: theme.backgroundSoft,
-      marginBottom: 18,
+      marginBottom: 22,
     },
-    aba: { flex: 1, minHeight: 42, borderRadius: 13, alignItems: 'center', justifyContent: 'center' },
+    aba: { flex: 1, minHeight: 44, borderRadius: 999, alignItems: 'center', justifyContent: 'center' },
     abaAtiva: {
       backgroundColor: theme.card,
       borderWidth: 1,
@@ -756,32 +774,31 @@ const criarEstilos = (theme: Tema) =>
       shadowOffset: { width: 0, height: 3 },
       elevation: 1,
     },
-    abaTexto: { fontSize: 13.5, fontWeight: '800', color: theme.muted },
-    abaTextoAtivo: { color: theme.text, fontWeight: '900' },
+    abaTexto: { fontSize: 13.5, fontWeight: '700', color: theme.muted },
+    abaTextoAtivo: { color: theme.text, fontWeight: '800' },
 
-    titulo: { fontSize: 21, fontWeight: '900', color: theme.text, letterSpacing: -0.6 },
-    subtitulo: { fontSize: 12.5, fontWeight: '600', color: theme.muted, lineHeight: 18, marginTop: 5 },
+    titulo: { fontSize: 26, fontWeight: '700', color: theme.text, letterSpacing: -1 },
+    subtitulo: { fontSize: 14, fontWeight: '500', color: theme.muted, lineHeight: 20, marginTop: 6 },
 
-    formulario: { marginTop: 18, gap: 13 },
+    formulario: { marginTop: 24, gap: 16 },
 
     campoWrap: { gap: 7 },
     rotulo: {
-      fontSize: 10.5,
-      fontWeight: '900',
+      fontSize: 12.5,
+      fontWeight: '600',
       color: theme.muted,
-      letterSpacing: 1,
-      textTransform: 'uppercase',
+      letterSpacing: 0.1,
     },
     campoCaixa: {
       flexDirection: 'row',
       alignItems: 'center',
       gap: 8,
-      minHeight: 52,
-      borderRadius: 16,
+      minHeight: 56,
+      borderRadius: 18,
       borderWidth: 1,
       borderColor: theme.border,
       backgroundColor: theme.cardSoft,
-      paddingHorizontal: 14,
+      paddingHorizontal: 18,
     },
     campoCaixaErro: { borderColor: theme.red, borderWidth: 1.5 },
     campoCaixaCerta: { borderColor: theme.green },
@@ -790,18 +807,18 @@ const criarEstilos = (theme: Tema) =>
       // Na web o campo vira um <input>, que nao encolhe abaixo da largura de
       // umas vinte letras. Sem isto o olho da senha sai da caixa.
       minWidth: 0,
-      fontSize: 15,
-      fontWeight: '700',
+      fontSize: 16,
+      fontWeight: '500',
       color: theme.text,
       paddingVertical: 0,
     },
     olhoBotao: { padding: 4 },
-    dicaErro: { fontSize: 11.5, fontWeight: '700', color: theme.red, marginTop: 1 },
+    dicaErro: { fontSize: 11.5, fontWeight: '600', color: theme.red, marginTop: 1 },
 
     medidor: { marginTop: 4, gap: 8 },
     medidorBarras: { flexDirection: 'row', alignItems: 'center', gap: 5 },
     medidorBarra: { flex: 1, height: 4, borderRadius: 999, backgroundColor: theme.border },
-    medidorRotulo: { width: 44, textAlign: 'right', fontSize: 10.5, fontWeight: '900' },
+    medidorRotulo: { width: 44, textAlign: 'right', fontSize: 10.5, fontWeight: '800' },
     regras: { gap: 5 },
     regra: { flexDirection: 'row', alignItems: 'center', gap: 7 },
     regraMarca: {
@@ -815,7 +832,7 @@ const criarEstilos = (theme: Tema) =>
     },
     regraMarcaOk: { backgroundColor: theme.green, borderColor: theme.green },
     regraTexto: { fontSize: 11.5, fontWeight: '600', color: theme.faint },
-    regraTextoOk: { color: theme.muted, fontWeight: '700' },
+    regraTextoOk: { color: theme.muted, fontWeight: '600' },
 
     avisoErro: {
       flexDirection: 'row',
@@ -827,7 +844,7 @@ const criarEstilos = (theme: Tema) =>
       borderColor: theme.red,
       backgroundColor: theme.redSoft,
     },
-    avisoErroTexto: { flex: 1, minWidth: 0, fontSize: 12.5, fontWeight: '700', color: theme.red, lineHeight: 18 },
+    avisoErroTexto: { flex: 1, minWidth: 0, fontSize: 12.5, fontWeight: '600', color: theme.red, lineHeight: 18 },
     avisoOk: {
       flexDirection: 'row',
       alignItems: 'flex-start',
@@ -838,27 +855,27 @@ const criarEstilos = (theme: Tema) =>
       borderColor: theme.green,
       backgroundColor: theme.greenSoft,
     },
-    avisoOkTexto: { flex: 1, minWidth: 0, fontSize: 12.5, fontWeight: '700', color: theme.green, lineHeight: 18 },
+    avisoOkTexto: { flex: 1, minWidth: 0, fontSize: 12.5, fontWeight: '600', color: theme.green, lineHeight: 18 },
 
     botaoPrincipal: {
-      minHeight: 54,
-      borderRadius: 17,
+      minHeight: 58,
+      borderRadius: 999,
       backgroundColor: theme.primary,
       alignItems: 'center',
       justifyContent: 'center',
       marginTop: 2,
     },
-    botaoPrincipalTexto: { fontSize: 15, fontWeight: '900', color: theme.textInverse, letterSpacing: -0.2 },
+    botaoPrincipalTexto: { fontSize: 15, fontWeight: '800', color: theme.textInverse, letterSpacing: -0.2 },
     botaoTravado: { opacity: 0.5 },
 
     link: { alignSelf: 'center', paddingVertical: 8, paddingHorizontal: 10 },
-    linkTexto: { fontSize: 12.5, fontWeight: '800', color: theme.primary },
+    linkTexto: { fontSize: 12.5, fontWeight: '700', color: theme.primary },
 
     separador: { flexDirection: 'row', alignItems: 'center', gap: 10, marginTop: 2 },
     separadorLinha: { flex: 1, height: 1, backgroundColor: theme.border },
     separadorTexto: {
       fontSize: 10.5,
-      fontWeight: '800',
+      fontWeight: '700',
       color: theme.faint,
       letterSpacing: 1,
       textTransform: 'uppercase',
@@ -869,14 +886,14 @@ const criarEstilos = (theme: Tema) =>
       alignItems: 'center',
       justifyContent: 'center',
       gap: 9,
-      minHeight: 52,
-      borderRadius: 17,
+      minHeight: 56,
+      borderRadius: 999,
       borderWidth: 1,
       borderColor: theme.border,
       backgroundColor: theme.cardSoft,
     },
-    googleG: { fontSize: 17, fontWeight: '900', color: theme.primary },
-    botaoGoogleTexto: { fontSize: 14, fontWeight: '800', color: theme.text },
+    googleG: { fontSize: 17, fontWeight: '800', color: theme.primary },
+    botaoGoogleTexto: { fontSize: 14, fontWeight: '700', color: theme.text },
 
     rodapeLegal: {
       fontSize: 11,

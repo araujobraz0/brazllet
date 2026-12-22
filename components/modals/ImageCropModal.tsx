@@ -293,7 +293,7 @@ const styles = StyleSheet.create({
     paddingVertical: 18,
     borderWidth: 1,
   },
-  titulo: { fontSize: 17, fontWeight: '900', textAlign: 'center', letterSpacing: -0.3 },
+  titulo: { fontSize: 17, fontWeight: '800', textAlign: 'center', letterSpacing: -0.3 },
   dica: {
     fontSize: 12,
     fontWeight: '600',
@@ -320,5 +320,5 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  acaoTexto: { fontSize: 13.5, fontWeight: '900' },
+  acaoTexto: { fontSize: 13.5, fontWeight: '800' },
 })

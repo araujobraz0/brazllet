@@ -15,19 +15,19 @@ export const THEME_KEY = 'controle-financeiro-tema-mobile'
 export const THEME_MODE_KEY = 'controle-financeiro-tema-modo-mobile'
 
 export const lightTheme: Tema = {
-  background: '#F8F7F2',
-  backgroundSoft: '#F1F0E7',
+  background: '#F7F5EE',
+  backgroundSoft: '#EFEDE3',
   card: '#FFFFFF',
-  cardSoft: '#F7F6F0',
+  cardSoft: '#F5F3EB',
   text: '#12251A',
   muted: '#5F7267',
-  border: '#E5E3D7',
-  borderStrong: '#CDBE92',
+  border: '#ECE9DD',
+  borderStrong: '#D8C894',
   primary: '#1B7A45',
   green: '#159455',
   red: '#D2453F',
   blue: '#2F6F92',
-  shadow: 'rgba(24, 43, 32, 0.10)',
+  shadow: 'rgba(24, 43, 32, 0.08)',
   white: '#FFFFFF',
 
   surface: '#FFFFFF',
@@ -47,14 +47,14 @@ export const lightTheme: Tema = {
 }
 
 export const darkTheme: Tema = {
-  background: '#0A100D',
-  backgroundSoft: '#0F1712',
-  card: '#121A16',
-  cardSoft: '#18231D',
+  background: '#070D0A',
+  backgroundSoft: '#0C1410',
+  card: '#0F1813',
+  cardSoft: '#15201A',
   text: '#F4F7F2',
   muted: '#94A79C',
-  border: '#22302A',
-  borderStrong: '#3A4F44',
+  border: '#1B2922',
+  borderStrong: '#34493D',
   primary: '#E8C462',
   green: '#34D77F',
   red: '#FF6B7A',
@@ -62,7 +62,7 @@ export const darkTheme: Tema = {
   shadow: 'rgba(0, 0, 0, 0.55)',
   white: '#FFFFFF',
 
-  surface: '#18231D',
+  surface: '#15201A',
   accent: '#E8C462',
   accentSoft: 'rgba(232, 196, 98, 0.15)',
   textInverse: '#08120C',

@@ -268,8 +268,8 @@ const local = StyleSheet.create({
   },
   contatoToque: { alignItems: 'center', width: '100%' },
   circulo: { width: 36, height: 36, borderRadius: 999, alignItems: 'center', justifyContent: 'center', marginBottom: 6 },
-  circuloTexto: { color: '#FFFFFF', fontSize: 13, fontWeight: '800' },
-  contatoNome: { fontSize: 11, fontWeight: '800', letterSpacing: -0.2, textAlign: 'center', width: '100%', lineHeight: 14 },
+  circuloTexto: { color: '#FFFFFF', fontSize: 13, fontWeight: '700' },
+  contatoNome: { fontSize: 11, fontWeight: '700', letterSpacing: -0.2, textAlign: 'center', width: '100%', lineHeight: 14 },
   contatoChave: { fontSize: 9, fontWeight: '600', marginTop: 1, textAlign: 'center', width: '100%' },
   cantoEsquerdo: {
     position: 'absolute',
@@ -305,7 +305,7 @@ const local = StyleSheet.create({
     minHeight: 96,
   },
   notaToque: { width: '100%' },
-  notaTitulo: { fontSize: 13, fontWeight: '800', letterSpacing: -0.2, paddingRight: 22 },
+  notaTitulo: { fontSize: 13, fontWeight: '700', letterSpacing: -0.2, paddingRight: 22 },
   notaTexto: { fontSize: 11, fontWeight: '500', lineHeight: 16, marginTop: 6 },
   linkChip: {
     flexDirection: 'row',
@@ -321,7 +321,7 @@ const local = StyleSheet.create({
     marginTop: 7,
     overflow: 'hidden',
   },
-  linkTexto: { fontSize: 10, fontWeight: '700', flex: 1, minWidth: 0 },
+  linkTexto: { fontSize: 10, fontWeight: '600', flex: 1, minWidth: 0 },
   linkContato: {
     // Topo do quadrado, centralizado entre o lapis e o x — antes ficava no
     // rodape e cobria a chave.

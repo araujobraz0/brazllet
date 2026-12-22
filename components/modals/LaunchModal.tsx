@@ -416,11 +416,11 @@ const styles = StyleSheet.create({
     borderRadius: 14,
     borderWidth: 1,
   },
-  tipoTexto: { fontSize: 13, fontWeight: '800' },
+  tipoTexto: { fontSize: 13, fontWeight: '700' },
 
   rotuloFaixa: {
     fontSize: 11,
-    fontWeight: '700',
+    fontWeight: '600',
     textTransform: 'uppercase',
     letterSpacing: 1,
     marginBottom: 8,
@@ -434,7 +434,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  pilulaTexto: { fontSize: 12, fontWeight: '700' },
+  pilulaTexto: { fontSize: 12, fontWeight: '600' },
   resumoGrade: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginBottom: 14 },
   resumoItem: {
     flexGrow: 1,
@@ -445,8 +445,8 @@ const styles = StyleSheet.create({
     paddingVertical: 9,
     paddingHorizontal: 10,
   },
-  resumoRotulo: { fontSize: 9.5, fontWeight: '800', textTransform: 'uppercase', letterSpacing: 0.6 },
-  resumoValor: { fontSize: 13.5, fontWeight: '800', letterSpacing: -0.3, marginTop: 3 },
+  resumoRotulo: { fontSize: 9.5, fontWeight: '700', textTransform: 'uppercase', letterSpacing: 0.6 },
+  resumoValor: { fontSize: 13.5, fontWeight: '700', letterSpacing: -0.3, marginTop: 3 },
 
   gradeCategorias: { flexDirection: 'row', flexWrap: 'wrap', gap: 7, marginBottom: 16 },
   chipCategoria: {
@@ -457,7 +457,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  chipCategoriaTexto: { fontSize: 12, fontWeight: '700', letterSpacing: -0.1 },
+  chipCategoriaTexto: { fontSize: 12, fontWeight: '600', letterSpacing: -0.1 },
 
   naoSeiLinha: { flexDirection: 'row', alignItems: 'center', gap: 11, marginTop: -6, marginBottom: 16 },
   caixa: {
@@ -468,7 +468,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  naoSeiTitulo: { fontSize: 13, fontWeight: '700' },
+  naoSeiTitulo: { fontSize: 13, fontWeight: '600' },
   naoSeiDica: { fontSize: 11, fontWeight: '500', marginTop: 1 },
 
   aviso: {
@@ -496,7 +496,7 @@ const styles = StyleSheet.create({
     borderRadius: 3,
     backgroundColor: 'rgba(255,255,255,0.7)',
   },
-  miniNome: { color: '#FFFFFF', fontSize: 11, fontWeight: '800', lineHeight: 14 },
+  miniNome: { color: '#FFFFFF', fontSize: 11, fontWeight: '700', lineHeight: 14 },
   miniSelo: {
     position: 'absolute',
     top: 7,

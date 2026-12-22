@@ -156,14 +156,14 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  mesTitulo: { fontSize: 16, fontWeight: '800', letterSpacing: -0.3 },
+  mesTitulo: { fontSize: 16, fontWeight: '700', letterSpacing: -0.3 },
 
   linhaSemana: { flexDirection: 'row', marginBottom: 6 },
   letraSemana: {
     flex: 1,
     textAlign: 'center',
     fontSize: 11,
-    fontWeight: '800',
+    fontWeight: '700',
     letterSpacing: 0.5,
   },
 
@@ -176,7 +176,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  diaTexto: { fontSize: 14, fontWeight: '700' },
+  diaTexto: { fontSize: 14, fontWeight: '600' },
 
   rodape: { fontSize: 11, fontWeight: '600', textAlign: 'center', marginTop: 12 },
 })

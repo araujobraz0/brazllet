@@ -121,7 +121,7 @@ const styles = StyleSheet.create({
   sugestoes: { flexDirection: 'row', flexWrap: 'wrap', gap: 7, marginTop: -8, marginBottom: 18 },
   sugestao: {
     fontSize: 12,
-    fontWeight: '700',
+    fontWeight: '600',
     paddingVertical: 7,
     paddingHorizontal: 12,
     borderRadius: 999,

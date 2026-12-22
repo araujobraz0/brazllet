@@ -640,7 +640,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   arquivoTextos: { flex: 1, minWidth: 0 },
-  arquivoNome: { fontSize: 14, fontWeight: '800', letterSpacing: -0.2 },
+  arquivoNome: { fontSize: 14, fontWeight: '700', letterSpacing: -0.2 },
   arquivoDetalhe: { fontSize: 11, fontWeight: '600', marginTop: 2, lineHeight: 15 },
 
   avisos: { borderWidth: 1, borderRadius: 16, padding: 12, gap: 8, marginTop: 12 },
@@ -650,7 +650,7 @@ const styles = StyleSheet.create({
   bloco: { marginTop: 18 },
   blocoTitulo: {
     fontSize: 10,
-    fontWeight: '800',
+    fontWeight: '700',
     textTransform: 'uppercase',
     letterSpacing: 1,
     marginBottom: 8,
@@ -669,8 +669,8 @@ const styles = StyleSheet.create({
   },
   /** O saldo ocupa a linha inteira: e o numero que a pessoa procura. */
   numeroLargo: { flexBasis: '100%' },
-  numeroRotulo: { fontSize: 10, fontWeight: '700', textTransform: 'uppercase', letterSpacing: 0.6 },
-  numeroValor: { fontSize: 15, fontWeight: '800', marginTop: 4, letterSpacing: -0.3 },
+  numeroRotulo: { fontSize: 10, fontWeight: '600', textTransform: 'uppercase', letterSpacing: 0.6 },
+  numeroValor: { fontSize: 15, fontWeight: '700', marginTop: 4, letterSpacing: -0.3 },
 
   meses: { gap: 8 },
   mes: {
@@ -683,7 +683,7 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     gap: 10,
   },
-  mesNome: { fontSize: 12.5, fontWeight: '800', flexShrink: 1, minWidth: 0 },
+  mesNome: { fontSize: 12.5, fontWeight: '700', flexShrink: 1, minWidth: 0 },
   mesContagem: { fontSize: 11, fontWeight: '600' },
 
   busca: {
@@ -709,7 +709,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  chipTexto: { fontSize: 11.5, fontWeight: '800' },
+  chipTexto: { fontSize: 11.5, fontWeight: '700' },
 
   acoes: { flexDirection: 'row', flexWrap: 'wrap', gap: 7, marginTop: 9 },
   acao: {
@@ -720,7 +720,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  acaoTexto: { fontSize: 11, fontWeight: '700' },
+  acaoTexto: { fontSize: 11, fontWeight: '600' },
 
   lista: { marginTop: 12, gap: 6 },
   item: {
@@ -741,7 +741,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   itemTextos: { flex: 1, minWidth: 0 },
-  itemNome: { fontSize: 13, fontWeight: '700', letterSpacing: -0.2 },
+  itemNome: { fontSize: 13, fontWeight: '600', letterSpacing: -0.2 },
   itemMeta: { flexDirection: 'row', gap: 6, marginTop: 2 },
   itemMetaTexto: { fontSize: 10.5, fontWeight: '600', flexShrink: 1, minWidth: 0 },
   itemSelos: { flexDirection: 'row', flexWrap: 'wrap', gap: 5, marginTop: 6 },
@@ -754,9 +754,9 @@ const styles = StyleSheet.create({
     paddingHorizontal: 8,
     paddingVertical: 3,
   },
-  seloTexto: { fontSize: 10, fontWeight: '700' },
+  seloTexto: { fontSize: 10, fontWeight: '600' },
   repeticao: { fontSize: 10.5, fontWeight: '600', lineHeight: 14, marginTop: 5 },
-  itemValor: { fontSize: 12.5, fontWeight: '800', letterSpacing: -0.2 },
+  itemValor: { fontSize: 12.5, fontWeight: '700', letterSpacing: -0.2 },
 
   mostrarMais: {
     marginTop: 10,
@@ -766,7 +766,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  mostrarMaisTexto: { fontSize: 12, fontWeight: '800' },
+  mostrarMaisTexto: { fontSize: 12, fontWeight: '700' },
 
   vazio: { fontSize: 12.5, fontWeight: '600', lineHeight: 18, paddingVertical: 14 },
 })

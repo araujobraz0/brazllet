@@ -260,7 +260,7 @@ const local = StyleSheet.create({
 
   grafico: { marginTop: 6 },
   eixo: { flexDirection: 'row', justifyContent: 'space-between', marginTop: -14 },
-  eixoTexto: { fontSize: 9.5, fontWeight: '800', textTransform: 'uppercase', letterSpacing: 0.4 },
+  eixoTexto: { fontSize: 9.5, fontWeight: '700', textTransform: 'uppercase', letterSpacing: 0.4 },
 
   legenda: { marginTop: 14, gap: 8 },
   legendaLinha: { flexDirection: 'row', alignItems: 'center', gap: 8 },
@@ -269,27 +269,27 @@ const local = StyleSheet.create({
     width: 52,
     flexShrink: 0,
     fontSize: 10,
-    fontWeight: '900',
+    fontWeight: '800',
     letterSpacing: 0.8,
     textTransform: 'uppercase',
   },
-  legendaValor: { flex: 1, minWidth: 0, fontSize: 13, fontWeight: '900', letterSpacing: -0.3 },
-  legendaVariacao: { width: 74, flexShrink: 0, textAlign: 'right', fontSize: 11.5, fontWeight: '800' },
+  legendaValor: { flex: 1, minWidth: 0, fontSize: 13, fontWeight: '800', letterSpacing: -0.3 },
+  legendaVariacao: { width: 74, flexShrink: 0, textAlign: 'right', fontSize: 11.5, fontWeight: '700' },
 
   blocoRotulo: {
     fontSize: 10,
-    fontWeight: '900',
+    fontWeight: '800',
     letterSpacing: 1,
     textTransform: 'uppercase',
   },
 
   mudancas: { marginTop: 18 },
   mudanca: { flexDirection: 'row', alignItems: 'center', gap: 8, marginTop: 9 },
-  mudancaNome: { width: 78, flexShrink: 0, fontSize: 11.5, fontWeight: '700' },
+  mudancaNome: { width: 78, flexShrink: 0, fontSize: 11.5, fontWeight: '600' },
   divergente: { flex: 1, minWidth: 0, height: 12, justifyContent: 'center' },
   divergenteMeio: { position: 'absolute', left: '50%', width: 1, top: 0, bottom: 0 },
   divergenteBarra: { position: 'absolute', height: 8, borderRadius: 3 },
-  mudancaValor: { width: 78, flexShrink: 0, textAlign: 'right', fontSize: 11.5, fontWeight: '800' },
+  mudancaValor: { width: 78, flexShrink: 0, textAlign: 'right', fontSize: 11.5, fontWeight: '700' },
 })
 
 export default memo(ComparacaoMesCard)

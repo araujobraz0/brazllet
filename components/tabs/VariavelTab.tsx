@@ -284,7 +284,7 @@ const local = StyleSheet.create({
   },
   categoriasRotulo: {
     fontSize: 11,
-    fontWeight: '700',
+    fontWeight: '600',
     textTransform: 'uppercase',
     letterSpacing: 1,
     flex: 1,
@@ -304,9 +304,9 @@ const local = StyleSheet.create({
     paddingBottom: 7,
     paddingHorizontal: 6,
   },
-  limiteNome: { fontSize: 11, fontWeight: '800', letterSpacing: -0.2, marginTop: 5 },
+  limiteNome: { fontSize: 11, fontWeight: '700', letterSpacing: -0.2, marginTop: 5 },
   limiteValor: { fontSize: 9, fontWeight: '600', marginTop: 1 },
-  limiteSaldo: { fontSize: 9, fontWeight: '800', marginTop: 1 },
+  limiteSaldo: { fontSize: 9, fontWeight: '700', marginTop: 1 },
   botaoCategoria: {
     width: 30,
     height: 30,
@@ -324,7 +324,7 @@ const local = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  chipTexto: { fontSize: 12, fontWeight: '700', letterSpacing: -0.1 },
+  chipTexto: { fontSize: 12, fontWeight: '600', letterSpacing: -0.1 },
 })
 
 export default memo(VariavelTab)

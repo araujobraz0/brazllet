@@ -2,9 +2,9 @@
 //
 // Centraliza rotulo, entrada, dica e erro para que todos os formularios do app
 // coletem informacao do mesmo jeito, com o mesmo espacamento e os mesmos
-// estados visuais.
+// estados visuais. A moldura acende em dourado quando o campo esta em foco.
 
-import { forwardRef, type ReactNode } from 'react'
+import { forwardRef, useState, type ReactNode } from 'react'
 import { StyleSheet, Text, TextInput, type TextInputProps, View } from 'react-native'
 
 import type { Tema } from '../../app/types'
@@ -23,10 +23,11 @@ type Props = TextInputProps & {
 }
 
 const Campo = forwardRef<TextInput, Props>(function Campo(
-  { theme, rotulo, dica, erro, sufixo, multilinha = false, style, ...rest },
+  { theme, rotulo, dica, erro, sufixo, multilinha = false, style, onFocus, onBlur, ...rest },
   ref
 ) {
-  const corBorda = erro ? theme.red : theme.border
+  const [emFoco, setEmFoco] = useState(false)
+  const corBorda = erro ? theme.red : emFoco ? theme.accent : theme.border
 
   return (
     <View style={styles.wrap}>
@@ -44,6 +45,14 @@ const Campo = forwardRef<TextInput, Props>(function Campo(
           placeholderTextColor={theme.faint}
           multiline={multilinha}
           style={[styles.input, multilinha && styles.inputAlto, { color: theme.text }, style]}
+          onFocus={(evento) => {
+            setEmFoco(true)
+            onFocus?.(evento)
+          }}
+          onBlur={(evento) => {
+            setEmFoco(false)
+            onBlur?.(evento)
+          }}
           {...rest}
         />
         {sufixo}
@@ -59,13 +68,12 @@ const Campo = forwardRef<TextInput, Props>(function Campo(
 })
 
 const styles = StyleSheet.create({
-  wrap: { marginBottom: 16 },
+  wrap: { marginBottom: 18 },
   rotulo: {
-    fontSize: 11,
-    fontWeight: '700',
-    textTransform: 'uppercase',
-    letterSpacing: 1,
-    marginBottom: 7,
+    fontSize: 12.5,
+    fontWeight: '600',
+    letterSpacing: 0.1,
+    marginBottom: 8,
   },
   moldura: {
     flexDirection: 'row',
@@ -73,14 +81,14 @@ const styles = StyleSheet.create({
     gap: 8,
     overflow: 'hidden',
     borderWidth: 1,
-    borderRadius: 16,
-    paddingHorizontal: 16,
-    minHeight: 52,
+    borderRadius: 18,
+    paddingHorizontal: 18,
+    minHeight: 56,
   },
-  molduraAlta: { minHeight: 108, alignItems: 'flex-start', paddingVertical: 12 },
-  input: { flex: 1, minWidth: 0, fontSize: 16, fontWeight: '600', paddingVertical: 0 },
+  molduraAlta: { minHeight: 112, alignItems: 'flex-start', paddingVertical: 14 },
+  input: { flex: 1, minWidth: 0, fontSize: 16, fontWeight: '500', paddingVertical: 0 },
   inputAlto: { minHeight: 84, textAlignVertical: 'top', paddingTop: 0 },
-  mensagem: { fontSize: 11, fontWeight: '600', marginTop: 6 },
+  mensagem: { fontSize: 11.5, fontWeight: '500', marginTop: 7 },
 })
 
 export default Campo

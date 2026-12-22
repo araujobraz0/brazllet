@@ -158,10 +158,10 @@ const local = StyleSheet.create({
   legenda: { flex: 1, minWidth: 0, gap: 11 },
   legendaItem: { flexDirection: 'row', alignItems: 'center', gap: 9 },
   marca: { width: 9, height: 9, borderRadius: 999 },
-  legendaRotulo: { fontSize: 10, fontWeight: '700', textTransform: 'uppercase', letterSpacing: 0.9 },
-  legendaValor: { fontSize: 15, fontWeight: '800', letterSpacing: -0.3, marginTop: 1 },
+  legendaRotulo: { fontSize: 10, fontWeight: '600', textTransform: 'uppercase', letterSpacing: 0.9 },
+  legendaValor: { fontSize: 15, fontWeight: '700', letterSpacing: -0.3, marginTop: 1 },
   totalLinha: { borderTopWidth: 1, paddingTop: 10 },
-  totalValor: { fontSize: 14, fontWeight: '800', letterSpacing: -0.2, marginTop: 2 },
+  totalValor: { fontSize: 14, fontWeight: '700', letterSpacing: -0.2, marginTop: 2 },
 })
 
 export default memo(FixoTab)

@@ -72,13 +72,13 @@ function AppHeader({
       style={[
         styles.botao,
         {
-          backgroundColor: ativo ? theme.primary : theme.cardSoft,
-          borderColor: ativo ? theme.primary : theme.border,
+          backgroundColor: ativo ? theme.accentSoft : 'transparent',
+          borderColor: 'transparent',
           opacity: desabilitado ? 0.4 : 1,
         },
       ]}
     >
-      <Icon name={icone} size={15} color={ativo ? theme.textInverse : theme.muted} />
+      <Icon name={icone} size={17} color={ativo ? theme.accent : theme.muted} />
     </PressableScale>
   )
 
@@ -106,7 +106,7 @@ function AppHeader({
   )
 
   return (
-    <View style={[styles.wrap, { backgroundColor: theme.background, borderBottomColor: theme.border }]}>
+    <View style={[styles.wrap, { backgroundColor: theme.background, borderBottomColor: 'transparent' }]}>
       <PressableScale onPress={onAbrirPerfil} scaleTo={0.97} style={styles.perfil}>
         <View style={[styles.avatar, { backgroundColor: theme.cardSoft, borderColor: premiumAtivo ? theme.accent : theme.border }]}>
           {avatarUri ? (
@@ -138,7 +138,7 @@ function AppHeader({
 
       <View style={styles.acoes}>
         {/* Par de desfazer/refazer: uma peca so, com divisor no meio */}
-        <View style={[styles.historico, { backgroundColor: theme.cardSoft, borderColor: theme.border }]}>
+        <View style={[styles.historico, { backgroundColor: 'transparent', borderColor: 'transparent' }]}>
           {meia(onDesfazer, 'desfazer', 'Desfazer', !podeDesfazer, 'esquerda')}
           <View style={[styles.divisor, { backgroundColor: theme.border }]} />
           {meia(onRefazer, 'refazer', 'Refazer', !podeRefazer, 'direita')}
@@ -159,15 +159,15 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'space-between',
     gap: 8,
-    paddingHorizontal: 14,
-    paddingTop: 8,
+    paddingHorizontal: 18,
+    paddingTop: 10,
     paddingBottom: 12,
-    borderBottomWidth: 1,
+    borderBottomWidth: 0,
   },
   perfil: { flexShrink: 0 },
   avatar: {
-    width: 38,
-    height: 38,
+    width: 40,
+    height: 40,
     borderRadius: 999,
     borderWidth: 1.5,
     alignItems: 'center',
@@ -175,7 +175,7 @@ const styles = StyleSheet.create({
     overflow: 'visible',
   },
   avatarImagem: { width: '100%', height: '100%', borderRadius: 999 },
-  iniciais: { fontSize: 14, fontWeight: '800' },
+  iniciais: { fontSize: 14, fontWeight: '700' },
   selo: {
     position: 'absolute',
     right: -2,
@@ -192,29 +192,29 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     gap: 4,
-    minHeight: 32,
-    paddingHorizontal: 12,
+    minHeight: 34,
+    paddingHorizontal: 14,
     borderRadius: 999,
     borderWidth: 1,
     flexShrink: 1,
   },
-  competenciaTexto: { fontSize: 12, fontWeight: '800', letterSpacing: -0.1 },
+  competenciaTexto: { fontSize: 12, fontWeight: '700', letterSpacing: -0.1 },
   acoes: { flexDirection: 'row', alignItems: 'center', gap: 5, flexShrink: 0 },
   historico: {
     flexDirection: 'row',
     alignItems: 'center',
-    height: 30,
+    height: 32,
     borderRadius: 999,
     borderWidth: 1,
     overflow: 'hidden',
   },
-  metade: { width: 29, height: '100%', alignItems: 'center', justifyContent: 'center' },
+  metade: { width: 32, height: '100%', alignItems: 'center', justifyContent: 'center' },
   metadeEsquerda: { paddingRight: 1 },
   metadeDireita: { paddingLeft: 1 },
-  divisor: { width: 1, height: 16 },
+  divisor: { width: 0, height: 16 },
   botao: {
-    width: 30,
-    height: 30,
+    width: 32,
+    height: 32,
     borderRadius: 999,
     borderWidth: 1,
     alignItems: 'center',

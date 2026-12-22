@@ -149,7 +149,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 12,
   },
   textos: { flex: 1, minWidth: 0 },
-  nome: { fontSize: 14, fontWeight: '800', letterSpacing: -0.2, textTransform: 'capitalize' },
+  nome: { fontSize: 14, fontWeight: '700', letterSpacing: -0.2, textTransform: 'capitalize' },
   categoriaToque: { flexDirection: 'row', alignItems: 'center', gap: 3, marginTop: 1 },
   categoria: { fontSize: 11.5, fontWeight: '600' },
   apagar: {
@@ -169,6 +169,6 @@ const styles = StyleSheet.create({
     borderRadius: 999,
     borderWidth: 1,
   },
-  chipTexto: { fontSize: 12, fontWeight: '700' },
+  chipTexto: { fontSize: 12, fontWeight: '600' },
   vazio: { fontSize: 12.5, fontWeight: '600', lineHeight: 19 },
 })

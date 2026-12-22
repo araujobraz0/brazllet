@@ -192,7 +192,7 @@ export default function NoteModal({
 const styles = StyleSheet.create({
   rotulo: {
     fontSize: 11,
-    fontWeight: '700',
+    fontWeight: '600',
     textTransform: 'uppercase',
     letterSpacing: 1,
     marginBottom: 8,
@@ -208,7 +208,7 @@ const styles = StyleSheet.create({
   },
   rotuloLink: {
     fontSize: 11,
-    fontWeight: '700',
+    fontWeight: '600',
     textTransform: 'uppercase',
     letterSpacing: 1,
     flex: 1,
@@ -232,5 +232,5 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderStyle: 'dashed',
   },
-  adicionarTexto: { fontSize: 13, fontWeight: '700' },
+  adicionarTexto: { fontSize: 13, fontWeight: '600' },
 })

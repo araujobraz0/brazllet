@@ -159,7 +159,7 @@ const styles = StyleSheet.create({
     color: 'rgba(255,255,255,0.82)',
     fontSize: 13,
     letterSpacing: 1.4,
-    fontWeight: '700',
+    fontWeight: '600',
     marginVertical: 8,
   },
 
@@ -167,7 +167,7 @@ const styles = StyleSheet.create({
   rotulo: {
     color: 'rgba(255,255,255,0.62)',
     fontSize: 8,
-    fontWeight: '800',
+    fontWeight: '700',
     letterSpacing: 1.1,
   },
   nomeInput: {
@@ -184,7 +184,7 @@ const styles = StyleSheet.create({
     borderColor: 'rgba(255,255,255,0.22)',
     color: '#FFFFFF',
     fontSize: 15,
-    fontWeight: '800',
+    fontWeight: '700',
     letterSpacing: -0.2,
     minWidth: 0,
   },
@@ -203,11 +203,11 @@ const styles = StyleSheet.create({
   dataRotulo: {
     color: 'rgba(255,255,255,0.60)',
     fontSize: 7.5,
-    fontWeight: '800',
+    fontWeight: '700',
     letterSpacing: 1,
     textTransform: 'uppercase',
   },
   dataLinha: { flexDirection: 'row', alignItems: 'center', gap: 6, marginTop: 2 },
-  dataValor: { flex: 1, minWidth: 0, color: '#FFFFFF', fontSize: 13.5, fontWeight: '800' },
+  dataValor: { flex: 1, minWidth: 0, color: '#FFFFFF', fontSize: 13.5, fontWeight: '700' },
   dataValorVazio: { color: 'rgba(255,255,255,0.5)' },
 })

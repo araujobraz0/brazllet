@@ -428,7 +428,7 @@ const styles = StyleSheet.create({
   },
   brand: {
     fontSize: 34,
-    fontWeight: '900',
+    fontWeight: '800',
     letterSpacing: -1,
     marginTop: -2,
   },
@@ -441,7 +441,7 @@ const styles = StyleSheet.create({
   tagline: {
     marginTop: 4,
     fontSize: 15,
-    fontWeight: '700',
+    fontWeight: '600',
     color: '#C89B2C',
     textAlign: 'center',
   },
@@ -462,7 +462,7 @@ const styles = StyleSheet.create({
   },
   title: {
     fontSize: 26,
-    fontWeight: '900',
+    fontWeight: '800',
     color: '#12251A',
     marginBottom: 4,
     textAlign: 'center',
@@ -481,7 +481,7 @@ const styles = StyleSheet.create({
   },
   label: {
     fontSize: 13,
-    fontWeight: '700',
+    fontWeight: '600',
     color: '#5F7267',
   },
   input: {
@@ -516,7 +516,7 @@ const styles = StyleSheet.create({
   },
   toggleButtonText: {
     fontSize: 12,
-    fontWeight: '800',
+    fontWeight: '700',
     color: '#12251A',
   },
   sessionLoadingBox: {
@@ -531,7 +531,7 @@ const styles = StyleSheet.create({
   },
   sessionLoadingText: {
     fontSize: 13,
-    fontWeight: '800',
+    fontWeight: '700',
     color: '#12251A',
   },
   feedback: {
@@ -539,7 +539,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 14,
     paddingVertical: 10,
     fontSize: 13,
-    fontWeight: '700',
+    fontWeight: '600',
     lineHeight: 18,
   },
   feedbackError: {
@@ -567,7 +567,7 @@ const styles = StyleSheet.create({
   },
   submitButtonText: {
     fontSize: 15,
-    fontWeight: '800',
+    fontWeight: '700',
     color: '#ffffff',
   },
   linkButton: {
@@ -580,7 +580,7 @@ const styles = StyleSheet.create({
   },
   linkButtonText: {
     fontSize: 14,
-    fontWeight: '800',
+    fontWeight: '700',
     color: '#C89B2C',
   },
 })

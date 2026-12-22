@@ -452,7 +452,7 @@ const styles = StyleSheet.create({
     overflow: 'hidden',
   },
   avatarImagem: { width: '100%', height: '100%' },
-  avatarIniciais: { fontSize: 22, fontWeight: '800' },
+  avatarIniciais: { fontSize: 22, fontWeight: '700' },
   selo: {
     position: 'absolute',
     right: -2,
@@ -465,7 +465,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   faixaTextos: { flex: 1, minWidth: 0 },
-  nomePerfil: { fontSize: 16, fontWeight: '800', letterSpacing: -0.3 },
+  nomePerfil: { fontSize: 16, fontWeight: '700', letterSpacing: -0.3 },
   email: { fontSize: 12, fontWeight: '600', marginTop: 2, opacity: 0.85 },
 
   assinatura: {
@@ -508,7 +508,7 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     paddingHorizontal: 4,
   },
-  abaTexto: { fontSize: 11.5, fontWeight: '800', letterSpacing: -0.2 },
+  abaTexto: { fontSize: 11.5, fontWeight: '700', letterSpacing: -0.2 },
 
   conteudo: { marginTop: 16, gap: 12 },
 
@@ -523,15 +523,15 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   linhaTextos: { flex: 1, minWidth: 0 },
-  linhaTitulo: { fontSize: 14, fontWeight: '700', letterSpacing: -0.2 },
+  linhaTitulo: { fontSize: 14, fontWeight: '600', letterSpacing: -0.2 },
   linhaDescricao: { fontSize: 11, fontWeight: '500', marginTop: 2 },
   divisor: { height: 1, marginLeft: 60 },
-  fixo: { fontSize: 10, fontWeight: '800', textTransform: 'uppercase', letterSpacing: 0.8 },
+  fixo: { fontSize: 10, fontWeight: '700', textTransform: 'uppercase', letterSpacing: 0.8 },
 
   dica: { fontSize: 11, fontWeight: '500', lineHeight: 16, paddingHorizontal: 2 },
   tituloDoBloco: {
     fontSize: 10,
-    fontWeight: '800',
+    fontWeight: '700',
     textTransform: 'uppercase',
     letterSpacing: 1,
     marginBottom: 8,
@@ -557,6 +557,6 @@ const styles = StyleSheet.create({
     marginBottom: 9,
   },
   azulejoLargo: { flexBasis: '100%' },
-  azulejoTitulo: { fontSize: 12.5, fontWeight: '800', letterSpacing: -0.2 },
+  azulejoTitulo: { fontSize: 12.5, fontWeight: '700', letterSpacing: -0.2 },
   azulejoDescricao: { fontSize: 10, fontWeight: '500', lineHeight: 13, marginTop: 3 },
 })

@@ -1,6 +1,7 @@
 import { memo } from 'react'
 import { StyleSheet, Text, TextInput, View } from 'react-native'
 import type { TextInput as RNTextInput } from 'react-native'
+import Svg, { Defs, RadialGradient, Rect, Stop } from 'react-native-svg'
 import type { Tema } from '../../app/types'
 import { formatarMoeda, handleMaskedMoneyInput } from '../../src/utils/currency'
 import Icon from '../common/Icon'
@@ -68,6 +69,25 @@ function ResumoCards({
           { backgroundColor: theme.card, borderColor: theme.border, shadowColor: theme.shadow },
         ]}
       >
+        {/* Brilho de fundo: dourado no canto de cima, verde no de baixo. Da
+            profundidade ao painel sem mexer em nenhuma cor do tema. */}
+        <View style={styles.brilho} pointerEvents="none">
+          <Svg width="100%" height="100%">
+            <Defs>
+              <RadialGradient id="brilhoDourado" cx="92%" cy="0%" r="75%">
+                <Stop offset="0" stopColor={theme.accent} stopOpacity={0.2} />
+                <Stop offset="1" stopColor={theme.accent} stopOpacity={0} />
+              </RadialGradient>
+              <RadialGradient id="brilhoVerde" cx="0%" cy="100%" r="70%">
+                <Stop offset="0" stopColor={theme.green} stopOpacity={0.14} />
+                <Stop offset="1" stopColor={theme.green} stopOpacity={0} />
+              </RadialGradient>
+            </Defs>
+            <Rect width="100%" height="100%" fill="url(#brilhoVerde)" />
+            <Rect width="100%" height="100%" fill="url(#brilhoDourado)" />
+          </Svg>
+        </View>
+
         {/* Salario — linha discreta, editavel no proprio lugar */}
         <View style={styles.linhaSalario}>
           <Text style={[styles.rotuloSalario, { color: theme.muted }]}>Salário</Text>
@@ -186,6 +206,11 @@ function ResumoCards({
 }
 
 const styles = StyleSheet.create({
+  brilho: {
+    ...StyleSheet.absoluteFillObject,
+    borderRadius: 27,
+    overflow: 'hidden',
+  },
   painel: {
     borderRadius: 28,
     borderWidth: 1,
@@ -198,14 +223,14 @@ const styles = StyleSheet.create({
   },
 
   linhaSalario: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 10 },
-  rotuloSalario: { fontSize: 11, fontWeight: '700', textTransform: 'uppercase', letterSpacing: 1 },
+  rotuloSalario: { fontSize: 11, fontWeight: '600', textTransform: 'uppercase', letterSpacing: 1 },
   toqueSalario: { flexDirection: 'row', alignItems: 'center', gap: 6 },
-  valorSalario: { fontSize: 15, fontWeight: '700', letterSpacing: -0.2 },
+  valorSalario: { fontSize: 15, fontWeight: '600', letterSpacing: -0.2 },
   inputSalario: {
     minWidth: 140,
     borderBottomWidth: 2,
     fontSize: 15,
-    fontWeight: '700',
+    fontWeight: '600',
     textAlign: 'right',
     paddingVertical: 2,
   },
@@ -227,19 +252,19 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     gap: 10,
   },
-  acumuladoRotulo: { fontSize: 10.5, fontWeight: '700', flexShrink: 1 },
-  acumuladoValor: { fontSize: 12, fontWeight: '700', flexShrink: 0 },
+  acumuladoRotulo: { fontSize: 10.5, fontWeight: '600', flexShrink: 1 },
+  acumuladoValor: { fontSize: 12, fontWeight: '600', flexShrink: 0 },
   acumuladoDivisor: { height: 1, marginVertical: 8 },
-  acumuladoTotalRotulo: { fontSize: 11.5, fontWeight: '800', flexShrink: 1 },
-  acumuladoTotal: { fontSize: 15, fontWeight: '800', letterSpacing: -0.4, flexShrink: 0 },
-  rotuloSaldo: { fontSize: 11, fontWeight: '700', textTransform: 'uppercase', letterSpacing: 1.2, marginBottom: 8 },
-  valorSaldo: { fontSize: 38, fontWeight: '800', letterSpacing: -1.5, textAlign: 'center' },
+  acumuladoTotalRotulo: { fontSize: 11.5, fontWeight: '700', flexShrink: 1 },
+  acumuladoTotal: { fontSize: 15, fontWeight: '700', letterSpacing: -0.4, flexShrink: 0 },
+  rotuloSaldo: { fontSize: 11, fontWeight: '600', textTransform: 'uppercase', letterSpacing: 1.2, marginBottom: 8 },
+  valorSaldo: { fontSize: 42, fontWeight: '700', letterSpacing: -1.8, textAlign: 'center' },
 
   parInferior: { flexDirection: 'row', gap: 10, marginTop: 20 },
   metade: { flex: 1, minWidth: 0, borderRadius: 18, paddingVertical: 13, paddingHorizontal: 14 },
   metadeTopo: { flexDirection: 'row', alignItems: 'center', gap: 5, marginBottom: 6 },
-  metadeRotulo: { fontSize: 10, fontWeight: '700', textTransform: 'uppercase', letterSpacing: 0.9 },
-  metadeValor: { fontSize: 18, fontWeight: '800', letterSpacing: -0.5 },
+  metadeRotulo: { fontSize: 10, fontWeight: '600', textTransform: 'uppercase', letterSpacing: 0.9 },
+  metadeValor: { fontSize: 18, fontWeight: '700', letterSpacing: -0.5 },
 })
 
 export default memo(ResumoCards)

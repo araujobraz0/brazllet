@@ -193,14 +193,14 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     marginBottom: 14,
   },
-  hojeTexto: { fontSize: 13, fontWeight: '800' },
+  hojeTexto: { fontSize: 13, fontWeight: '700' },
 
   moldura: { borderWidth: 1, borderRadius: 18, overflow: 'hidden' },
   rolagem: { height: 320 },
   conteudo: { paddingVertical: 6, paddingHorizontal: 8 },
 
   tituloAno: { flexDirection: 'row', alignItems: 'center', gap: 10, height: ALTURA_TITULO_ANO },
-  tituloAnoTexto: { fontSize: 11, fontWeight: '800', letterSpacing: 1.4 },
+  tituloAnoTexto: { fontSize: 11, fontWeight: '700', letterSpacing: 1.4 },
   tituloAnoRisco: { flex: 1, height: 1 },
 
   linha: {
@@ -212,6 +212,6 @@ const styles = StyleSheet.create({
     borderRadius: 14,
     borderWidth: 1,
   },
-  linhaTexto: { flex: 1, minWidth: 0, fontSize: 15, fontWeight: '700', letterSpacing: -0.2 },
+  linhaTexto: { flex: 1, minWidth: 0, fontSize: 15, fontWeight: '600', letterSpacing: -0.2 },
   pontoHoje: { width: 6, height: 6, borderRadius: 999 },
 })

@@ -550,7 +550,7 @@ const local = StyleSheet.create({
     overflow: 'hidden',
     marginBottom: 7,
   },
-  assinaturaInicial: { color: '#FFFFFF', fontSize: 14, fontWeight: '800', zIndex: 1 },
+  assinaturaInicial: { color: '#FFFFFF', fontSize: 14, fontWeight: '700', zIndex: 1 },
   assinaturaBrilho: {
     position: 'absolute',
     top: -11,
@@ -560,8 +560,8 @@ const local = StyleSheet.create({
     borderRadius: 999,
     opacity: 0.55,
   },
-  assinaturaNome: { fontSize: 11.5, fontWeight: '800', letterSpacing: -0.2 },
-  assinaturaValor: { fontSize: 13.5, fontWeight: '800', letterSpacing: -0.4, marginTop: 2 },
+  assinaturaNome: { fontSize: 11.5, fontWeight: '700', letterSpacing: -0.2 },
+  assinaturaValor: { fontSize: 13.5, fontWeight: '700', letterSpacing: -0.4, marginTop: 2 },
   assinaturaPeriodo: { fontSize: 9, fontWeight: '600', marginTop: 1 },
   assinaturaExcluir: {
     position: 'absolute',
@@ -586,7 +586,7 @@ const local = StyleSheet.create({
     paddingVertical: 10,
     minHeight: 96,
   },
-  assinaturaNovaTexto: { fontSize: 11, fontWeight: '800' },
+  assinaturaNovaTexto: { fontSize: 11, fontWeight: '700' },
   vazioAssinatura: {
     alignItems: 'center',
     justifyContent: 'center',
@@ -607,7 +607,7 @@ const local = StyleSheet.create({
     borderRadius: 999,
     borderWidth: 1,
   },
-  seloPagaTexto: { fontSize: 11, fontWeight: '800' },
+  seloPagaTexto: { fontSize: 11, fontWeight: '700' },
   pagar: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -618,7 +618,7 @@ const local = StyleSheet.create({
     borderWidth: 1,
     marginTop: 16,
   },
-  pagarTexto: { fontSize: 13.5, fontWeight: '800', letterSpacing: -0.2 },
+  pagarTexto: { fontSize: 13.5, fontWeight: '700', letterSpacing: -0.2 },
   grade: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginTop: 14 },
   dado: {
     flexGrow: 1,
@@ -629,8 +629,8 @@ const local = StyleSheet.create({
     paddingVertical: 10,
     paddingHorizontal: 11,
   },
-  dadoRotulo: { fontSize: 9.5, fontWeight: '800', textTransform: 'uppercase', letterSpacing: 0.7 },
-  dadoValor: { fontSize: 15, fontWeight: '800', letterSpacing: -0.3, marginTop: 4 },
+  dadoRotulo: { fontSize: 9.5, fontWeight: '700', textTransform: 'uppercase', letterSpacing: 0.7 },
+  dadoValor: { fontSize: 15, fontWeight: '700', letterSpacing: -0.3, marginTop: 4 },
   dadoApoio: { fontSize: 10, fontWeight: '600', marginTop: 2 },
 
   carrossel: { gap: 12, paddingRight: 4, paddingVertical: 2 },
@@ -643,15 +643,15 @@ const local = StyleSheet.create({
     alignItems: 'center',
     gap: 6,
   },
-  vazioTitulo: { fontSize: 15, fontWeight: '800', letterSpacing: -0.2 },
+  vazioTitulo: { fontSize: 15, fontWeight: '700', letterSpacing: -0.2 },
   vazioSub: { fontSize: 12, fontWeight: '500', textAlign: 'center', lineHeight: 17 },
 
-  faturaValor: { fontSize: 30, fontWeight: '800', letterSpacing: -1, marginTop: 4 },
+  faturaValor: { fontSize: 30, fontWeight: '700', letterSpacing: -1, marginTop: 4 },
 
   limiteBloco: { marginTop: 16, gap: 7 },
   limiteTopo: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
-  limiteRotulo: { fontSize: 11, fontWeight: '700', textTransform: 'uppercase', letterSpacing: 1 },
-  limitePercent: { fontSize: 13, fontWeight: '800' },
+  limiteRotulo: { fontSize: 11, fontWeight: '600', textTransform: 'uppercase', letterSpacing: 1 },
+  limitePercent: { fontSize: 13, fontWeight: '700' },
   limiteMeta: { fontSize: 11, fontWeight: '600' },
   trilha: { height: 9, borderRadius: 999, borderWidth: 1, overflow: 'hidden' },
   preenchimento: { height: '100%', borderRadius: 999 },
@@ -665,9 +665,9 @@ const local = StyleSheet.create({
     alignItems: 'center',
     gap: 12,
   },
-  proximaValor: { fontSize: 17, fontWeight: '800', letterSpacing: -0.3, marginTop: 2 },
+  proximaValor: { fontSize: 17, fontWeight: '700', letterSpacing: -0.3, marginTop: 2 },
   anteciparBtn: { minHeight: 40, paddingHorizontal: 16, borderRadius: 999, alignItems: 'center', justifyContent: 'center' },
-  anteciparTexto: { fontSize: 13, fontWeight: '800' },
+  anteciparTexto: { fontSize: 13, fontWeight: '700' },
 
   gradeParcelas: { gap: 8, marginTop: 4 },
   compra: {
@@ -678,7 +678,7 @@ const local = StyleSheet.create({
     padding: 12,
   },
   compraTopo: { flexDirection: 'row', alignItems: 'flex-start', gap: 10 },
-  compraNome: { fontSize: 14, fontWeight: '700', lineHeight: 19, letterSpacing: -0.2 },
+  compraNome: { fontSize: 14, fontWeight: '600', lineHeight: 19, letterSpacing: -0.2 },
   compraMeta: { fontSize: 11, fontWeight: '500', marginTop: 3 },
   compraAcoes: { flexDirection: 'row', gap: 7, flexShrink: 0 },
 
@@ -687,7 +687,7 @@ const local = StyleSheet.create({
 
   compraRodape: { flexDirection: 'row', alignItems: 'center', gap: 8, marginTop: 10 },
   parcelaBloco: { flexShrink: 0 },
-  parcelaValor: { fontSize: 17, fontWeight: '800', letterSpacing: -0.4 },
+  parcelaValor: { fontSize: 17, fontWeight: '700', letterSpacing: -0.4 },
   parcelaLegenda: { fontSize: 10, fontWeight: '600', marginTop: 1 },
   selo: {
     flex: 1,
@@ -699,7 +699,7 @@ const local = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  seloTexto: { fontSize: 10, fontWeight: '800' },
+  seloTexto: { fontSize: 10, fontWeight: '700' },
   acaoBtn: { width: 30, height: 30, borderRadius: 999, borderWidth: 1, alignItems: 'center', justifyContent: 'center' },
 
   progressoTrilha: { height: 4, borderRadius: 999, overflow: 'hidden', marginTop: 10 },

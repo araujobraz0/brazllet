@@ -130,7 +130,7 @@ const styles = StyleSheet.create({
   },
   cardAlto: { height: '86%' },
   cabecalho: { paddingHorizontal: 20, paddingTop: 22, paddingBottom: 14 },
-  titulo: { fontSize: 19, fontWeight: '800', letterSpacing: -0.4 },
+  titulo: { fontSize: 19, fontWeight: '700', letterSpacing: -0.4 },
   subtitulo: { fontSize: 13, fontWeight: '500', lineHeight: 18, marginTop: 4 },
   corpo: { flexGrow: 0, flexShrink: 1 },
   corpoConteudo: { paddingHorizontal: 20, paddingBottom: 18 },
@@ -151,5 +151,5 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     paddingHorizontal: 12,
   },
-  botaoTexto: { fontSize: 14, fontWeight: '800', letterSpacing: -0.2 },
+  botaoTexto: { fontSize: 14, fontWeight: '700', letterSpacing: -0.2 },
 })

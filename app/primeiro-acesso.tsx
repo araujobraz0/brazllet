@@ -1247,7 +1247,7 @@ const criarEstilos = (theme: Tema) =>
     flex: { flex: 1 },
 
     carregandoWrap: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: 12, paddingHorizontal: 24 },
-    carregandoTexto: { color: theme.primary, fontSize: 15, fontWeight: '800', textAlign: 'center' },
+    carregandoTexto: { color: theme.primary, fontSize: 15, fontWeight: '700', textAlign: 'center' },
 
     // ---------------------------------------------------------------- topo
     topo: {
@@ -1267,9 +1267,9 @@ const criarEstilos = (theme: Tema) =>
       alignItems: 'center',
       justifyContent: 'center',
     },
-    marcaTexto: { fontSize: 15, fontWeight: '900', color: theme.text, letterSpacing: -0.4 },
-    contador: { fontSize: 13, fontWeight: '900', color: theme.text },
-    contadorFraco: { color: theme.faint, fontWeight: '700' },
+    marcaTexto: { fontSize: 15, fontWeight: '800', color: theme.text, letterSpacing: -0.4 },
+    contador: { fontSize: 13, fontWeight: '800', color: theme.text },
+    contadorFraco: { color: theme.faint, fontWeight: '600' },
 
     barraFundo: {
       height: 5,
@@ -1300,7 +1300,7 @@ const criarEstilos = (theme: Tema) =>
     },
     trilhaTexto: {
       fontSize: 10.5,
-      fontWeight: '900',
+      fontWeight: '800',
       color: theme.accent,
       letterSpacing: 0.5,
       textTransform: 'uppercase',
@@ -1323,13 +1323,13 @@ const criarEstilos = (theme: Tema) =>
     },
     saudacao: {
       fontSize: 11,
-      fontWeight: '900',
+      fontWeight: '800',
       color: theme.accent,
       letterSpacing: 1.1,
       textTransform: 'uppercase',
       marginBottom: 7,
     },
-    passoTitulo: { fontSize: 25, fontWeight: '900', color: theme.text, letterSpacing: -0.8, lineHeight: 30 },
+    passoTitulo: { fontSize: 25, fontWeight: '800', color: theme.text, letterSpacing: -0.8, lineHeight: 30 },
     passoSubtitulo: { fontSize: 13.5, fontWeight: '600', color: theme.muted, lineHeight: 20, marginTop: 8 },
     passoCorpo: { gap: 14 },
 
@@ -1388,7 +1388,7 @@ const criarEstilos = (theme: Tema) =>
       borderColor: theme.border,
     },
     criarTextos: { flex: 1, minWidth: 0 },
-    criarTitulo: { fontSize: 14, fontWeight: '900', color: theme.text, letterSpacing: -0.3 },
+    criarTitulo: { fontSize: 14, fontWeight: '800', color: theme.text, letterSpacing: -0.3 },
     criarSub: { fontSize: 11.5, fontWeight: '600', color: theme.muted, marginTop: 2 },
     criarLinhaFinal: { flexDirection: 'row', alignItems: 'center', gap: 9 },
     botaoCriar: {
@@ -1402,7 +1402,7 @@ const criarEstilos = (theme: Tema) =>
       borderRadius: 16,
       backgroundColor: theme.primary,
     },
-    botaoCriarTexto: { fontSize: 13.5, fontWeight: '900', color: theme.textInverse },
+    botaoCriarTexto: { fontSize: 13.5, fontWeight: '800', color: theme.textInverse },
 
     pilulaCampo: {
       flexDirection: 'row',
@@ -1420,7 +1420,7 @@ const criarEstilos = (theme: Tema) =>
       flex: 1,
       minWidth: 0,
       fontSize: 14.5,
-      fontWeight: '700',
+      fontWeight: '600',
       color: theme.text,
       paddingVertical: 0,
     },
@@ -1436,14 +1436,14 @@ const criarEstilos = (theme: Tema) =>
 
     rotuloSecao: {
       fontSize: 10.5,
-      fontWeight: '900',
+      fontWeight: '800',
       color: theme.muted,
       letterSpacing: 1.1,
       textTransform: 'uppercase',
     },
     rotuloCampo: {
       fontSize: 10.5,
-      fontWeight: '900',
+      fontWeight: '800',
       color: theme.muted,
       letterSpacing: 1,
       textTransform: 'uppercase',
@@ -1453,7 +1453,7 @@ const criarEstilos = (theme: Tema) =>
       flexShrink: 1,
       minWidth: 0,
       fontSize: 10.5,
-      fontWeight: '800',
+      fontWeight: '700',
       color: theme.muted,
       letterSpacing: 0.6,
       textTransform: 'uppercase',
@@ -1466,7 +1466,7 @@ const criarEstilos = (theme: Tema) =>
       lineHeight: 19,
       paddingHorizontal: 4,
     },
-    tituloMenor: { fontSize: 14.5, fontWeight: '900', color: theme.text, letterSpacing: -0.3 },
+    tituloMenor: { fontSize: 14.5, fontWeight: '800', color: theme.text, letterSpacing: -0.3 },
     subtituloMenor: { fontSize: 12, fontWeight: '600', color: theme.muted, lineHeight: 18, marginTop: 3 },
 
     linhaInterruptor: { flexDirection: 'row', alignItems: 'center', gap: 12 },
@@ -1488,7 +1488,7 @@ const criarEstilos = (theme: Tema) =>
     dinheiroWrapMetade: { flex: 1, minWidth: 0 },
     dinheiroWrapAceso: { borderColor: theme.accent, backgroundColor: theme.accentSoft },
     dinheiroWrapErro: { borderColor: theme.red, borderWidth: 1.5 },
-    dinheiroPrefixo: { fontSize: 14, fontWeight: '900', color: theme.primary, marginRight: 8 },
+    dinheiroPrefixo: { fontSize: 14, fontWeight: '800', color: theme.primary, marginRight: 8 },
     dinheiroPrefixoGrande: { fontSize: 19, marginRight: 10 },
     dinheiroInput: {
       flex: 1,
@@ -1497,11 +1497,11 @@ const criarEstilos = (theme: Tema) =>
       // borda do cartao e tocar nela jogava a pagina inteira para o lado.
       minWidth: 0,
       fontSize: 15,
-      fontWeight: '800',
+      fontWeight: '700',
       color: theme.text,
       paddingVertical: 0,
     },
-    dinheiroInputGrande: { fontSize: 27, fontWeight: '900', letterSpacing: -0.8 },
+    dinheiroInputGrande: { fontSize: 27, fontWeight: '800', letterSpacing: -0.8 },
 
     campoTexto: {
       minHeight: 48,
@@ -1511,7 +1511,7 @@ const criarEstilos = (theme: Tema) =>
       backgroundColor: theme.card,
       paddingHorizontal: 14,
       fontSize: 14.5,
-      fontWeight: '700',
+      fontWeight: '600',
       color: theme.text,
     },
 
@@ -1527,7 +1527,7 @@ const criarEstilos = (theme: Tema) =>
     itemCartaoAtivo: { borderColor: theme.accent, backgroundColor: theme.card },
     itemLinhaTopo: { flexDirection: 'row', alignItems: 'center', gap: 11 },
     itemTextos: { flex: 1, minWidth: 0 },
-    itemTitulo: { fontSize: 14.5, fontWeight: '900', color: theme.text, letterSpacing: -0.3 },
+    itemTitulo: { fontSize: 14.5, fontWeight: '800', color: theme.text, letterSpacing: -0.3 },
     itemSubtitulo: { fontSize: 11.5, fontWeight: '600', color: theme.muted, marginTop: 2 },
     itemLinhaValor: {
       flexDirection: 'row',
@@ -1579,7 +1579,7 @@ const criarEstilos = (theme: Tema) =>
       minHeight: 40,
     },
     chipPonto: { width: 12, height: 12, borderRadius: 999, borderWidth: 1.5, borderColor: theme.border },
-    chipTexto: { fontSize: 13, fontWeight: '800', color: theme.text },
+    chipTexto: { fontSize: 13, fontWeight: '700', color: theme.text },
     chipTextoAtivo: { color: theme.textInverse },
     chipRemover: {
       minHeight: 40,
@@ -1603,7 +1603,7 @@ const criarEstilos = (theme: Tema) =>
       borderRadius: 15,
       backgroundColor: theme.primary,
     },
-    botaoAdicionarTexto: { fontSize: 13.5, fontWeight: '900', color: theme.textInverse },
+    botaoAdicionarTexto: { fontSize: 13.5, fontWeight: '800', color: theme.textInverse },
     botaoDesabilitado: { opacity: 0.45 },
 
     // ------------------------------------------------------------- resumo
@@ -1632,12 +1632,12 @@ const criarEstilos = (theme: Tema) =>
     },
     resumoTileRotulo: {
       fontSize: 10,
-      fontWeight: '900',
+      fontWeight: '800',
       color: theme.muted,
       letterSpacing: 0.9,
       textTransform: 'uppercase',
     },
-    resumoTileValor: { fontSize: 17, fontWeight: '900', color: theme.green, letterSpacing: -0.5, marginTop: 5 },
+    resumoTileValor: { fontSize: 17, fontWeight: '800', color: theme.green, letterSpacing: -0.5, marginTop: 5 },
     resumoTileSaida: { color: theme.red },
 
     resumoSobra: {
@@ -1655,12 +1655,12 @@ const criarEstilos = (theme: Tema) =>
     },
     resumoSobraRotulo: {
       fontSize: 11,
-      fontWeight: '900',
+      fontWeight: '800',
       color: theme.accent,
       letterSpacing: 0.9,
       textTransform: 'uppercase',
     },
-    resumoSobraValor: { fontSize: 19, fontWeight: '900', color: theme.accent, letterSpacing: -0.6 },
+    resumoSobraValor: { fontSize: 19, fontWeight: '800', color: theme.accent, letterSpacing: -0.6 },
     resumoSobraNegativa: { color: theme.red },
 
     resumoContagens: { flexDirection: 'row', gap: 8, marginTop: 12 },
@@ -1675,10 +1675,10 @@ const criarEstilos = (theme: Tema) =>
       borderColor: theme.border,
       backgroundColor: theme.cardSoft,
     },
-    resumoContagemValor: { fontSize: 16, fontWeight: '900', color: theme.text },
+    resumoContagemValor: { fontSize: 16, fontWeight: '800', color: theme.text },
     resumoContagemRotulo: {
       fontSize: 9.5,
-      fontWeight: '800',
+      fontWeight: '700',
       color: theme.muted,
       letterSpacing: 0.5,
       textTransform: 'uppercase',
@@ -1687,7 +1687,7 @@ const criarEstilos = (theme: Tema) =>
     resumoGrupos: { gap: 12, marginTop: 15 },
     resumoGrupoRotulo: {
       fontSize: 9.5,
-      fontWeight: '900',
+      fontWeight: '800',
       color: theme.faint,
       letterSpacing: 1,
       textTransform: 'uppercase',
@@ -1703,7 +1703,7 @@ const criarEstilos = (theme: Tema) =>
       borderColor: theme.border,
       backgroundColor: theme.cardSoft,
     },
-    resumoEtiquetaTexto: { fontSize: 11.5, fontWeight: '800', color: theme.text },
+    resumoEtiquetaTexto: { fontSize: 11.5, fontWeight: '700', color: theme.text },
     resumoVazio: { fontSize: 12, fontWeight: '600', color: theme.muted, lineHeight: 18, marginTop: 13 },
 
     // ------------------------------------------------------------- rodape
@@ -1714,7 +1714,7 @@ const criarEstilos = (theme: Tema) =>
       borderTopWidth: 1,
       borderTopColor: theme.border,
     },
-    erroTexto: { fontSize: 12.5, fontWeight: '800', color: theme.red, marginBottom: 10 },
+    erroTexto: { fontSize: 12.5, fontWeight: '700', color: theme.red, marginBottom: 10 },
     rodapeBotoes: { flexDirection: 'row', gap: 10 },
     botaoVoltar: {
       flexDirection: 'row',
@@ -1728,7 +1728,7 @@ const criarEstilos = (theme: Tema) =>
       borderColor: theme.border,
       backgroundColor: theme.cardSoft,
     },
-    botaoVoltarTexto: { fontSize: 14, fontWeight: '900', color: theme.text },
+    botaoVoltarTexto: { fontSize: 14, fontWeight: '800', color: theme.text },
     botaoSeguir: {
       flex: 1,
       flexDirection: 'row',
@@ -1739,7 +1739,7 @@ const criarEstilos = (theme: Tema) =>
       borderRadius: 16,
       backgroundColor: theme.primary,
     },
-    botaoSeguirTexto: { fontSize: 14.5, fontWeight: '900', color: theme.textInverse, letterSpacing: -0.2 },
+    botaoSeguirTexto: { fontSize: 14.5, fontWeight: '800', color: theme.textInverse, letterSpacing: -0.2 },
 
     // --------------------------------------------------------- calendario
     calendarioCartao: {
@@ -1754,7 +1754,7 @@ const criarEstilos = (theme: Tema) =>
     },
     calendarioTitulo: {
       fontSize: 16.5,
-      fontWeight: '900',
+      fontWeight: '800',
       color: theme.text,
       letterSpacing: -0.4,
       marginBottom: 16,
@@ -1770,7 +1770,7 @@ const criarEstilos = (theme: Tema) =>
       alignItems: 'center',
       justifyContent: 'center',
     },
-    calendarioBotaoSecundarioTexto: { fontSize: 13.5, fontWeight: '900', color: theme.text },
+    calendarioBotaoSecundarioTexto: { fontSize: 13.5, fontWeight: '800', color: theme.text },
     calendarioBotaoPrimario: {
       flex: 1,
       minHeight: 48,
@@ -1779,5 +1779,5 @@ const criarEstilos = (theme: Tema) =>
       alignItems: 'center',
       justifyContent: 'center',
     },
-    calendarioBotaoPrimarioTexto: { fontSize: 13.5, fontWeight: '900', color: theme.textInverse },
+    calendarioBotaoPrimarioTexto: { fontSize: 13.5, fontWeight: '800', color: theme.textInverse },
   })

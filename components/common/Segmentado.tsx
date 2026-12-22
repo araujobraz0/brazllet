@@ -143,5 +143,5 @@ const styles = StyleSheet.create({
     minHeight: 40,
     paddingHorizontal: 6,
   },
-  texto: { fontSize: 13, fontWeight: '800', letterSpacing: -0.1 },
+  texto: { fontSize: 13, fontWeight: '700', letterSpacing: -0.1 },
 })

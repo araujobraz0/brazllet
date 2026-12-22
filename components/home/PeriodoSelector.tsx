@@ -37,7 +37,7 @@ function PeriodoSelector({
   ehMesAtual,
 }: Props) {
   return (
-    <View style={[styles.wrap, { backgroundColor: theme.card, borderColor: theme.border }]}>
+    <View style={[styles.wrap, { backgroundColor: 'transparent', borderColor: 'transparent' }]}>
       <PressableScale
         onPress={onAnterior}
         scaleTo={0.88}
@@ -89,13 +89,13 @@ const styles = StyleSheet.create({
     gap: 8,
     borderWidth: 1,
     borderRadius: 999,
-    paddingHorizontal: 6,
-    paddingVertical: 6,
+    paddingHorizontal: 0,
+    paddingVertical: 4,
     marginBottom: 14,
   },
   seta: {
-    width: 38,
-    height: 38,
+    width: 42,
+    height: 42,
     borderRadius: 999,
     borderWidth: 1,
     alignItems: 'center',
@@ -103,9 +103,9 @@ const styles = StyleSheet.create({
   },
   centro: { flex: 1, minWidth: 0, alignItems: 'center' },
   centroToque: { flexDirection: 'row', alignItems: 'center', gap: 5, maxWidth: '100%' },
-  mes: { fontSize: 16, fontWeight: '800', letterSpacing: -0.3 },
+  mes: { fontSize: 22, fontWeight: '600', letterSpacing: -0.7 },
   anoToque: { marginTop: -1 },
-  ano: { fontSize: 11, fontWeight: '700', letterSpacing: 0.4 },
+  ano: { fontSize: 12, fontWeight: '600', letterSpacing: 1.2 },
   hoje: {
     minHeight: 30,
     paddingHorizontal: 12,
@@ -114,7 +114,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  hojeTexto: { fontSize: 11, fontWeight: '800' },
+  hojeTexto: { fontSize: 11, fontWeight: '700' },
 })
 
 export default memo(PeriodoSelector)

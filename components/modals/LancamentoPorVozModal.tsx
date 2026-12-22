@@ -808,12 +808,12 @@ const styles = StyleSheet.create({
     height: 24,
   },
   barra: { width: 3, borderRadius: 999 },
-  estado: { fontSize: 12.5, fontWeight: '800', marginTop: 4 },
+  estado: { fontSize: 12.5, fontWeight: '700', marginTop: 4 },
   ouvido: { fontSize: 11.5, fontWeight: '600', marginTop: 4, textAlign: 'center' },
 
   rotulo: {
     fontSize: 11,
-    fontWeight: '700',
+    fontWeight: '600',
     textTransform: 'uppercase',
     letterSpacing: 1,
     marginBottom: 8,
@@ -850,18 +850,18 @@ const styles = StyleSheet.create({
     marginBottom: 9,
   },
   somas: { flexDirection: 'row', alignItems: 'center', gap: 10 },
-  somaTexto: { fontSize: 13.5, fontWeight: '800', letterSpacing: -0.2 },
+  somaTexto: { fontSize: 13.5, fontWeight: '700', letterSpacing: -0.2 },
 
   item: { borderWidth: 1, borderRadius: 14, marginBottom: 7, overflow: 'hidden' },
   itemLinha: { flexDirection: 'row', alignItems: 'center', gap: 10, paddingVertical: 9, paddingRight: 10 },
   trilhoTipo: { width: 4, alignSelf: 'stretch', borderRadius: 999 },
   itemTextos: { flex: 1, minWidth: 0 },
-  itemNome: { fontSize: 14, fontWeight: '800', letterSpacing: -0.2 },
+  itemNome: { fontSize: 14, fontWeight: '700', letterSpacing: -0.2 },
   categoriaToque: { flexDirection: 'row', alignItems: 'center', gap: 3, marginTop: 1 },
   itemCategoria: { fontSize: 11.5, fontWeight: '600' },
   itemDireita: { alignItems: 'flex-end' },
-  itemValor: { fontSize: 15, fontWeight: '800', letterSpacing: -0.3 },
-  itemDia: { fontSize: 10.5, fontWeight: '700', marginTop: 1 },
+  itemValor: { fontSize: 15, fontWeight: '700', letterSpacing: -0.3 },
+  itemDia: { fontSize: 10.5, fontWeight: '600', marginTop: 1 },
   tirar: {
     width: 26,
     height: 26,
@@ -872,8 +872,8 @@ const styles = StyleSheet.create({
   },
 
   escolha: { borderTopWidth: 1, paddingHorizontal: 10, paddingTop: 9, paddingBottom: 10 },
-  escolhaTitulo: { fontSize: 11.5, fontWeight: '700', marginBottom: 8 },
+  escolhaTitulo: { fontSize: 11.5, fontWeight: '600', marginBottom: 8 },
   chips: { flexDirection: 'row', flexWrap: 'wrap', gap: 6 },
   chip: { minHeight: 32, justifyContent: 'center', paddingHorizontal: 11, borderRadius: 999, borderWidth: 1 },
-  chipTexto: { fontSize: 12, fontWeight: '700' },
+  chipTexto: { fontSize: 12, fontWeight: '600' },
 })

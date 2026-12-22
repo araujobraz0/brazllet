@@ -245,7 +245,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 14,
     marginBottom: 8,
   },
-  botaoTexto: { flexShrink: 1, fontSize: 13, fontWeight: '800' },
+  botaoTexto: { flexShrink: 1, fontSize: 13, fontWeight: '700' },
   // Em coluna o rotulo ganha a largura inteira do botao: lado a lado, "Baixar
   // arquivo" nao cabia e virava reticencias.
   botaoDaDupla: {
@@ -261,7 +261,7 @@ const styles = StyleSheet.create({
 
   rotulo: {
     fontSize: 11,
-    fontWeight: '700',
+    fontWeight: '600',
     textTransform: 'uppercase',
     letterSpacing: 1,
     marginBottom: 8,
@@ -284,7 +284,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  quando: { flex: 1, minWidth: 0, fontSize: 13.5, fontWeight: '800', letterSpacing: -0.2 },
+  quando: { flex: 1, minWidth: 0, fontSize: 13.5, fontWeight: '700', letterSpacing: -0.2 },
   restaurar: {
     minHeight: 32,
     minWidth: 88,
@@ -294,7 +294,7 @@ const styles = StyleSheet.create({
     borderRadius: 999,
     borderWidth: 1,
   },
-  restaurarTexto: { fontSize: 12, fontWeight: '800' },
+  restaurarTexto: { fontSize: 12, fontWeight: '700' },
 
   confirmacao: { borderTopWidth: 1, paddingHorizontal: 10, paddingTop: 9, paddingBottom: 10 },
   confirmacaoTexto: { fontSize: 11.5, fontWeight: '600', lineHeight: 17, marginBottom: 9 },
@@ -307,5 +307,5 @@ const styles = StyleSheet.create({
     borderRadius: 12,
     borderWidth: 1,
   },
-  confirmaTexto: { fontSize: 12.5, fontWeight: '800' },
+  confirmaTexto: { fontSize: 12.5, fontWeight: '700' },
 })

@@ -65,7 +65,10 @@ import type { LaunchFormValues } from '../components/modals/LaunchModal'
 import CardPurchaseModal, { emptyCardPurchaseValues } from '../components/modals/CardPurchaseModal'
 import type { CardPurchaseFormValues } from '../components/modals/CardPurchaseModal'
 import CardSubscriptionModal, { emptyCardSubscriptionValues } from '../components/modals/CardSubscriptionModal'
+import Animated, { FadeIn } from 'react-native-reanimated'
 import AssistenteIA from '../components/home/AssistenteIA'
+import CalendarioCalor from '../components/home/CalendarioCalor'
+import EfeitoLancamento, { type EventoEfeito } from '../components/common/EfeitoLancamento'
 import LancamentoPorVozModal from '../components/modals/LancamentoPorVozModal'
 import { normalizar as normalizarFala, type FalaInterpretada } from '../src/utils/fala'
 import type { CardSubscriptionValues } from '../components/modals/CardSubscriptionModal'
@@ -295,6 +298,12 @@ function HomeScreenContent() {
   /** Quantos itens ja foram lancados sem fechar o modal. */
   const [lancamentosSeguidos, setLancamentosSeguidos] = useState(0)
   const [modalVozAberto, setModalVozAberto] = useState(false)
+  /** O ultimo lancamento, para o efeito de tela cheia. */
+  const [efeito, setEfeito] = useState<EventoEfeito | null>(null)
+  const dispararEfeito = (tipo: 'entrada' | 'saida', valor: number, nomeDoItem: string) => {
+    if (!(valor > 0)) return
+    setEfeito({ id: Date.now(), tipo, valor, nome: nomeDoItem })
+  }
   const [modalMemoriaVozAberto, setModalMemoriaVozAberto] = useState(false)
   const [modalBackupsAberto, setModalBackupsAberto] = useState(false)
   const [criandoBackup, setCriandoBackup] = useState(false)
@@ -2362,6 +2371,7 @@ function HomeScreenContent() {
     if (!selectedCardId || !values.installmentDescription.trim()) return
 
     const valorTotalCompra = moneyStringToNumber(values.installmentValue)
+    dispararEfeito('saida', valorTotalCompra, values.installmentDescription.trim())
     const totalParcelas = Math.max(1, Number(values.installmentTotal || 1))
     const valor = totalParcelas > 0 ? valorTotalCompra / totalParcelas : valorTotalCompra
     const parcelaAtual = 1
@@ -2430,6 +2440,10 @@ function HomeScreenContent() {
 
     if (!values.name.trim()) return
     const valorConvertido = moneyStringToNumber(values.value)
+
+    if (modoModalLancamento === 'novo') {
+      dispararEfeito(tipoFormularioLancamento === 'entrada' ? 'entrada' : 'saida', valorConvertido, values.name.trim())
+    }
 
     if (modoModalLancamento === 'novo') {
       const diaLancamento = Math.min(31, Math.max(1, Number(diaEdicao || new Date().getDate())))
@@ -2604,6 +2618,14 @@ function HomeScreenContent() {
 
     const primeiro = falados[0]
     let idParaDestacar = ''
+
+    const somaSaidas = falados.filter((f) => f.tipo === 'saida').reduce((s, f) => s + f.valor, 0)
+    const somaEntradas = falados.filter((f) => f.tipo === 'entrada').reduce((s, f) => s + f.valor, 0)
+    dispararEfeito(
+      somaSaidas > 0 || somaEntradas === 0 ? 'saida' : 'entrada',
+      somaSaidas > 0 ? somaSaidas : somaEntradas,
+      falados.length > 1 ? `${falados.length} lançamentos` : primeiro.nome
+    )
 
     // Tudo numa alteracao so: quem falou cinco itens seguidos espera desfazer
     // a fala inteira, nao item por item.
@@ -3144,6 +3166,7 @@ function HomeScreenContent() {
   const salvarCartaoOuParcela = (values: CardPurchaseFormValues) => {
     if (!selectedCardId || !values.description.trim()) return
     const valorTotalCompra = moneyStringToNumber(values.totalValue)
+    if (!parcelaEditandoId) dispararEfeito('saida', valorTotalCompra, values.description.trim())
     const totalParcelas = Math.max(1, Number(values.totalInstallments || 1))
     const valor = totalParcelas > 0 ? valorTotalCompra / totalParcelas : valorTotalCompra
     const parcelaAtual = 1
@@ -3291,6 +3314,21 @@ function HomeScreenContent() {
       global: { ...prev.global, hideValues: !prev.global.hideValues },
     }))
   }
+
+  // Atalho do iPhone (toque duplo nas costas): abrir o endereco com
+  // ?novo=gasto cai direto no lancamento rapido. O parametro sai da barra de
+  // enderecos logo em seguida, para recarregar a pagina nao reabrir a tela.
+  const atalhoTratadoRef = useRef(false)
+  useEffect(() => {
+    if (atalhoTratadoRef.current) return
+    if (Platform.OS !== 'web' || typeof window === 'undefined') return
+    if (carregando || premiumLoading) return
+    if (new URLSearchParams(window.location.search).get('novo') !== 'gasto') return
+
+    atalhoTratadoRef.current = true
+    window.history.replaceState(window.history.state, '', window.location.pathname)
+    abrirLancamentoPorVoz()
+  }, [carregando, premiumLoading])
 
   const isParcelaFormulario = String(tipoFormularioLancamento) === 'parcela'
   const isEntradaFormulario = String(tipoFormularioLancamento) === 'entrada'
@@ -3446,6 +3484,8 @@ function HomeScreenContent() {
           ehMesAtual={ehMesCorrente}
         />
 
+        {/* Trocar de aba nao corta: o conteudo novo entra com um fade. */}
+        <Animated.View key={abaInferior} entering={FadeIn.duration(240)}>
         {abaInferior === 'home' && (
           <>
             <ResumoCards
@@ -3476,6 +3516,16 @@ function HomeScreenContent() {
             </AppearIn>
 
             <AppearIn index={4}>
+              <CalendarioCalor
+                theme={theme}
+                chaveAtual={chaveAtual}
+                saidas={saidas}
+                ocultarValores={ocultarValores}
+                formatarValorVisivel={formatarValorVisivel}
+              />
+            </AppearIn>
+
+            <AppearIn index={5}>
               <ComparacaoMesCard
                 theme={theme}
                 serie={serieDeMesesRecentes}
@@ -3607,6 +3657,7 @@ function HomeScreenContent() {
             onExcluirParcela={(id, descricao) => abrirConfirmacaoExclusao('parcela', id, descricao)}
           />
         )}
+        </Animated.View>
         </View>
       </ScrollView>
       </View>
@@ -3648,7 +3699,21 @@ function HomeScreenContent() {
         bloquearSemPremium={bloquearAcaoSemPremium}
       />
 
-      {!algumModalAberto && <View style={[styles.bottomBar, { backgroundColor: theme.card, borderColor: theme.border, bottom: Math.max(insets.bottom, 10) }]}>
+      {!algumModalAberto && <View
+        style={[
+          styles.bottomBar,
+          {
+            backgroundColor: temaEscuro ? 'rgba(15, 24, 19, 0.74)' : 'rgba(255, 255, 255, 0.78)',
+            borderColor: theme.border,
+            shadowColor: theme.shadowStrong,
+            bottom: Math.max(insets.bottom, 10),
+          },
+          // No navegador o fundo borra atras da barra: ela vira vidro.
+          Platform.OS === 'web'
+            ? ({ backdropFilter: 'blur(22px) saturate(170%)', WebkitBackdropFilter: 'blur(22px) saturate(170%)' } as any)
+            : null,
+        ]}
+      >
         <View style={styles.bottomHalf}>
           <BottomTabItem label="Home" icon="aba_home" active={abaInferior === 'home'} theme={theme} onPress={() => setAbaInferior('home')} />
           <BottomTabItem label="Cartões" icon="aba_cartao" active={abaInferior === 'cartao'} theme={theme} onPress={() => setAbaInferior('cartao')} />
@@ -4146,6 +4211,8 @@ function HomeScreenContent() {
           </View>
         </View>
       </AppModal>
+
+      <EfeitoLancamento theme={theme} evento={efeito} formatarValor={formatarValorVisivel} />
 
     </SafeAreaView>
   )

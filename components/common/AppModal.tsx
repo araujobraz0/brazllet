@@ -167,7 +167,11 @@ const styles = StyleSheet.create({
     ...StyleSheet.absoluteFillObject,
   },
   modalBackdrop: {
-    backgroundColor: 'rgba(5, 12, 8, 0.74)',
+    backgroundColor: 'rgba(4, 10, 7, 0.62)',
+    // So no navegador: o app inteiro fica borrado por tras do modal.
+    ...(Platform.OS === 'web'
+      ? ({ backdropFilter: 'blur(14px) saturate(120%)', WebkitBackdropFilter: 'blur(14px) saturate(120%)' } as object)
+      : null),
   },
   closeButton: {
     marginTop: 16,

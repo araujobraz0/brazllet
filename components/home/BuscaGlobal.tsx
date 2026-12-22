@@ -15,7 +15,7 @@ type Props = {
 
 function BuscaGlobal({ theme, valor, onChange }: Props) {
   return (
-    <View style={[styles.wrap, { backgroundColor: theme.card, borderColor: theme.border }]}>
+    <View style={[styles.wrap, { backgroundColor: theme.cardSoft, borderColor: 'transparent' }]}>
       <Icon name="busca" size={17} color={theme.faint} />
       <TextInput
         value={valor}
@@ -48,10 +48,10 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderRadius: 999,
     paddingHorizontal: 16,
-    minHeight: 48,
-    marginBottom: 12,
+    minHeight: 50,
+    marginBottom: 14,
   },
-  input: { flex: 1, fontSize: 14, fontWeight: '600', paddingVertical: 0 },
+  input: { flex: 1, fontSize: 15, fontWeight: '500', paddingVertical: 0 },
   limpar: { width: 22, height: 22, borderRadius: 999, alignItems: 'center', justifyContent: 'center' },
 })
 

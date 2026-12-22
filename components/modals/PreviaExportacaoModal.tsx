@@ -414,7 +414,7 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     paddingHorizontal: 8,
   },
-  chipTexto: { fontSize: 12, fontWeight: '800' },
+  chipTexto: { fontSize: 12, fontWeight: '700' },
 
   arquivo: {
     flexDirection: 'row',
@@ -434,13 +434,13 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   arquivoTextos: { flex: 1, minWidth: 0 },
-  arquivoNome: { fontSize: 14, fontWeight: '800', letterSpacing: -0.2 },
+  arquivoNome: { fontSize: 14, fontWeight: '700', letterSpacing: -0.2 },
   arquivoDetalhe: { fontSize: 11, fontWeight: '500', marginTop: 3, lineHeight: 16 },
 
   bloco: { marginTop: 18 },
   blocoTitulo: {
     fontSize: 10,
-    fontWeight: '800',
+    fontWeight: '700',
     textTransform: 'uppercase',
     letterSpacing: 1,
     marginBottom: 8,
@@ -458,8 +458,8 @@ const styles = StyleSheet.create({
     paddingHorizontal: 12,
   },
   numeroLargo: { flexBasis: '100%' },
-  numeroRotulo: { fontSize: 10, fontWeight: '700', textTransform: 'uppercase', letterSpacing: 0.6 },
-  numeroValor: { fontSize: 15, fontWeight: '800', marginTop: 4, letterSpacing: -0.3 },
+  numeroRotulo: { fontSize: 10, fontWeight: '600', textTransform: 'uppercase', letterSpacing: 0.6 },
+  numeroValor: { fontSize: 15, fontWeight: '700', marginTop: 4, letterSpacing: -0.3 },
 
   abas: { flexDirection: 'row', flexWrap: 'wrap', gap: 6, marginBottom: 10 },
   aba: {
@@ -470,14 +470,14 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  abaTexto: { fontSize: 11, fontWeight: '800' },
+  abaTexto: { fontSize: 11, fontWeight: '700' },
 
   lista: { borderWidth: 1, borderRadius: 14, overflow: 'hidden' },
   linha: { flexDirection: 'row', alignItems: 'center', gap: 10, paddingVertical: 10, paddingHorizontal: 12 },
   linhaTextos: { flex: 1, minWidth: 0 },
-  linhaTitulo: { fontSize: 12.5, fontWeight: '700', letterSpacing: -0.2 },
+  linhaTitulo: { fontSize: 12.5, fontWeight: '600', letterSpacing: -0.2 },
   linhaMeta: { fontSize: 10.5, fontWeight: '600', marginTop: 2 },
-  linhaValor: { fontSize: 12, fontWeight: '800', letterSpacing: -0.2 },
+  linhaValor: { fontSize: 12, fontWeight: '700', letterSpacing: -0.2 },
   rodapeLista: { flexDirection: 'row', alignItems: 'center', gap: 10, paddingVertical: 11, paddingHorizontal: 12, borderTopWidth: 1 },
   colunas: { fontSize: 10.5, fontWeight: '500', lineHeight: 15, marginTop: 8, paddingHorizontal: 2 },
   vazio: { fontSize: 12, fontWeight: '500', padding: 16, textAlign: 'center' },

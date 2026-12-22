@@ -380,7 +380,7 @@ const local = StyleSheet.create({
     flexShrink: 1,
     minWidth: 0,
     fontSize: 10,
-    fontWeight: '900',
+    fontWeight: '800',
     letterSpacing: 1,
     textTransform: 'uppercase',
   },
@@ -394,10 +394,10 @@ const local = StyleSheet.create({
     borderRadius: 999,
     borderWidth: 1,
   },
-  prazoTexto: { fontSize: 10, fontWeight: '800' },
-  destaqueNome: { fontSize: 14.5, fontWeight: '900', letterSpacing: -0.3, lineHeight: 19 },
+  prazoTexto: { fontSize: 10, fontWeight: '700' },
+  destaqueNome: { fontSize: 14.5, fontWeight: '800', letterSpacing: -0.3, lineHeight: 19 },
   destaqueLinha: { flexDirection: 'row', alignItems: 'baseline', gap: 8, marginTop: 2 },
-  destaquePreco: { fontSize: 18, fontWeight: '900', letterSpacing: -0.5 },
+  destaquePreco: { fontSize: 18, fontWeight: '800', letterSpacing: -0.5 },
   loja: { flex: 1, minWidth: 0, fontSize: 11, fontWeight: '600' },
   destaqueNota: { fontSize: 10.5, fontWeight: '600', marginTop: 6 },
 
@@ -411,9 +411,9 @@ const local = StyleSheet.create({
   // Sem o `overflow`, o nome longo estica a caixa por dentro mesmo com o
   // corte de uma linha, e a linha passa da borda do cartao.
   linhaTextos: { flex: 1, minWidth: 0, overflow: 'hidden' },
-  linhaNome: { fontSize: 13.5, fontWeight: '800', letterSpacing: -0.2 },
+  linhaNome: { fontSize: 13.5, fontWeight: '700', letterSpacing: -0.2 },
   linhaMeta: { fontSize: 10.5, fontWeight: '600', marginTop: 2 },
-  linhaPreco: { fontSize: 14, fontWeight: '900', letterSpacing: -0.3, flexShrink: 0 },
+  linhaPreco: { fontSize: 14, fontWeight: '800', letterSpacing: -0.3, flexShrink: 0 },
 
   acoes: { flexDirection: 'row', alignItems: 'center', gap: 7, marginTop: 10 },
   acoesCompactas: { flexDirection: 'row', alignItems: 'center', gap: 6, flexShrink: 0 },
@@ -428,7 +428,7 @@ const local = StyleSheet.create({
     borderRadius: 12,
     borderWidth: 1,
   },
-  marcarTexto: { fontSize: 12, fontWeight: '800' },
+  marcarTexto: { fontSize: 12, fontWeight: '700' },
   icone: {
     width: 36,
     height: 36,
@@ -447,7 +447,7 @@ const local = StyleSheet.create({
     paddingTop: 12,
     borderTopWidth: 1,
   },
-  compradosTexto: { flex: 1, minWidth: 0, fontSize: 12, fontWeight: '800' },
+  compradosTexto: { flex: 1, minWidth: 0, fontSize: 12, fontWeight: '700' },
   compradoLinha: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -460,10 +460,10 @@ const local = StyleSheet.create({
   },
   compradoNome: {
     fontSize: 13,
-    fontWeight: '700',
+    fontWeight: '600',
     textDecorationLine: 'line-through',
   },
-  compradoPreco: { fontSize: 12.5, fontWeight: '800', flexShrink: 0 },
+  compradoPreco: { fontSize: 12.5, fontWeight: '700', flexShrink: 0 },
 })
 
 export default memo(ComprasDesejoCard)

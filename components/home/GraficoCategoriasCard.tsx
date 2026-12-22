@@ -1,6 +1,8 @@
-import { memo, useState } from 'react'
+import Ionicons from '@expo/vector-icons/Ionicons'
+import { memo, useEffect, useMemo, useState, type ComponentProps } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
-import Svg, { Circle, G, Path } from 'react-native-svg'
+import Animated, { FadeIn, ZoomIn } from 'react-native-reanimated'
+import Svg, { Circle } from 'react-native-svg'
 import type { SaidaItem, Tema } from '../../app/types'
 import { styles } from '../../src/theme/homeStyles'
 import Icon from '../common/Icon'
@@ -22,51 +24,97 @@ type GraficoCategoriasCardProps = {
   formatarDia: (dia?: number) => string
 }
 
-const TAMANHO = 170
-const CENTRO = TAMANHO / 2
-const RAIO_EXTERNO = 74
-const RAIO_INTERNO = 50
+type IoniconName = ComponentProps<typeof Ionicons>['name']
 
-function polarToCartesian(cx: number, cy: number, r: number, angleInDegrees: number) {
-  const angleInRadians = ((angleInDegrees - 90) * Math.PI) / 180.0
-  return {
-    x: cx + r * Math.cos(angleInRadians),
-    y: cy + r * Math.sin(angleInRadians),
+/**
+ * Icone de cada categoria, escolhido pelo nome.
+ *
+ * As categorias sao livres (a pessoa cria as dela), entao nao ha lista fixa:
+ * o nome e comparado com palavras-chave, sem acento e sem maiusculas. O que
+ * nao casar com nada fica com a etiqueta.
+ */
+const ICONES: [string[], IoniconName][] = [
+  [['mercado', 'supermercado', 'feira', 'hortifruti', 'sacolao'], 'cart'],
+  [['cafe', 'cafeteria'], 'cafe'],
+  [['comida', 'restaurante', 'lanche', 'ifood', 'delivery', 'padaria', 'refeicao', 'almoco', 'jantar', 'bar'], 'restaurant'],
+  [['uber', '99', 'taxi', 'carro', 'combustivel', 'gasolina', 'posto', 'estacionamento', 'pedagio'], 'car'],
+  [['transporte', 'onibus', 'metro', 'passagem', 'bilhete'], 'bus'],
+  [['saude', 'farmacia', 'remedio', 'medic', 'hospital', 'dentista', 'consulta', 'exame'], 'medkit'],
+  [['jogo', 'game', 'playstation', 'xbox', 'steam'], 'game-controller'],
+  [['lazer', 'cinema', 'streaming', 'netflix', 'spotify', 'show', 'festa', 'diversao'], 'film'],
+  [['casa', 'moradia', 'aluguel', 'condominio', 'reforma', 'mobilia', 'iptu'], 'home'],
+  [['luz', 'energia', 'agua', 'gas', 'conta de'], 'flash'],
+  [['internet', 'telefone', 'celular', 'plano', 'tim', 'claro', 'vivo'], 'wifi'],
+  [['educacao', 'curso', 'escola', 'faculdade', 'livro', 'estudo', 'mensalidade'], 'school'],
+  [['roupa', 'vestuario', 'calcado', 'moda', 'sapato', 'tenis'], 'shirt'],
+  [['viagem', 'passeio', 'hotel', 'passagem aerea', 'ferias'], 'airplane'],
+  [['pet', 'animal', 'racao', 'veterin'], 'paw'],
+  [['assinatura', 'mensal'], 'repeat'],
+  [['academia', 'esporte', 'fitness', 'treino'], 'barbell'],
+  [['presente', 'doacao'], 'gift'],
+  [['beleza', 'cabelo', 'salao', 'barbearia', 'estetica', 'unha'], 'cut'],
+  [['investimento', 'poupanca', 'reserva', 'cofrinho'], 'trending-up'],
+  [['imposto', 'taxa', 'tarifa', 'juros', 'banco', 'multa'], 'receipt'],
+  [['trabalho', 'negocio', 'empresa', 'profissional'], 'briefcase'],
+  [['cartao', 'fatura'], 'card'],
+  [['extra', 'outros', 'diversos', 'variados'], 'ellipsis-horizontal'],
+]
+
+export function iconeDaCategoria(categoria: string): IoniconName {
+  const alvo = String(categoria || '')
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+
+  for (const [palavras, icone] of ICONES) {
+    if (palavras.some((palavra) => alvo.includes(palavra))) return icone
   }
+  return 'pricetag'
 }
 
-function createDonutSlicePath(
-  cx: number,
-  cy: number,
-  outerRadius: number,
-  innerRadius: number,
-  startAngle: number,
-  endAngle: number
-) {
-  const startOuter = polarToCartesian(cx, cy, outerRadius, endAngle)
-  const endOuter = polarToCartesian(cx, cy, outerRadius, startAngle)
-  const startInner = polarToCartesian(cx, cy, innerRadius, endAngle)
-  const endInner = polarToCartesian(cx, cy, innerRadius, startAngle)
+// O anel: 244px, traco de 26px, raio medio de 88px.
+const TAMANHO = 244
+const CENTRO = TAMANHO / 2
+const LARGURA = 26
+const RAIO = 88
+const CIRCUNFERENCIA = 2 * Math.PI * RAIO
+/** Vao entre uma fatia e a seguinte. */
+const FOLGA = 5
+/** Fatias menores que isto nao ganham icone no anel (so na lista). */
+const MINIMO_PARA_ICONE = 0.045
 
-  const largeArcFlag = endAngle - startAngle <= 180 ? '0' : '1'
+/**
+ * Progresso 0 -> 1 que roda uma vez ao montar e de novo quando as categorias
+ * mudam. Feito com requestAnimationFrame para funcionar igual na web e no
+ * aparelho: o anel se desenha de verdade, nao so aparece.
+ */
+function useProgresso(assinatura: string) {
+  const [progresso, setProgresso] = useState(0)
 
-  return [
-    `M ${startOuter.x} ${startOuter.y}`,
-    `A ${outerRadius} ${outerRadius} 0 ${largeArcFlag} 0 ${endOuter.x} ${endOuter.y}`,
-    `L ${endInner.x} ${endInner.y}`,
-    `A ${innerRadius} ${innerRadius} 0 ${largeArcFlag} 1 ${startInner.x} ${startInner.y}`,
-    'Z',
-  ].join(' ')
+  useEffect(() => {
+    let quadro = 0
+    const inicio = Date.now()
+    const duracao = 900
+
+    const passo = () => {
+      const t = Math.min(1, (Date.now() - inicio) / duracao)
+      setProgresso(1 - Math.pow(1 - t, 3))
+      if (t < 1) quadro = requestAnimationFrame(passo)
+    }
+
+    quadro = requestAnimationFrame(passo)
+    return () => cancelAnimationFrame(quadro)
+  }, [assinatura])
+
+  return progresso
 }
 
 /**
- * Saidas por categoria.
+ * Saidas por categoria, num anel com um icone em cada fatia.
  *
- * A legenda ficava ao lado do donut, espremida em pouco mais de 170px com
- * ponto + nome + percentual + valor na mesma linha — por isso os nomes de
- * categoria eram cortados. Agora o donut fica em cima, centralizado, e cada
- * categoria ocupa a largura inteira abaixo dele, com uma barra proporcional
- * que torna a comparacao entre categorias imediata.
+ * Tocar numa fatia (ou numa linha da lista) destaca a categoria: as outras
+ * esmaecem e o centro passa a mostrar so ela. A lista abaixo abre o que ha
+ * dentro de cada categoria, como antes.
  */
 function GraficoCategoriasCard({
   theme,
@@ -75,14 +123,56 @@ function GraficoCategoriasCard({
   formatarValorVisivel,
   formatarDia,
 }: GraficoCategoriasCardProps) {
-  const totalCategorias = dadosPizza.reduce((acc, item) => acc + item.valor, 0)
+  const total = dadosPizza.reduce((acc, item) => acc + item.valor, 0)
   const maiorValor = dadosPizza.reduce((acc, item) => Math.max(acc, item.valor), 0)
 
-  // Uma categoria aberta por vez: abrir varias transforma o resumo na propria
-  // lista de gastos, que ja existe na aba Variaveis.
   const [categoriaAberta, setCategoriaAberta] = useState<string | null>(null)
+  const [selecionada, setSelecionada] = useState<string | null>(null)
 
-  let anguloAtual = 0
+  // Mudou o mes e a categoria destacada nao existe mais: volta ao total.
+  useEffect(() => {
+    if (selecionada && !dadosPizza.some((item) => item.categoria === selecionada)) {
+      setSelecionada(null)
+      setCategoriaAberta(null)
+    }
+  }, [dadosPizza, selecionada])
+
+  const progresso = useProgresso(dadosPizza.map((item) => item.categoria).join('|'))
+
+  const fatias = useMemo(() => {
+    let acumulado = 0
+    return dadosPizza.map((item) => {
+      const fracao = total > 0 ? item.valor / total : 0
+      const comprimento = fracao * CIRCUNFERENCIA
+      const inicio = acumulado
+      acumulado += comprimento
+
+      const visivel = comprimento - FOLGA - LARGURA
+      const ponto = visivel < 1
+      const dash = ponto ? 0.01 : visivel
+      // A ponta arredondada sobra LARGURA/2 para cada lado do traco.
+      const inicioDoTraco = ponto ? inicio + comprimento / 2 : inicio + FOLGA / 2 + LARGURA / 2
+      const anguloMeio = ((inicio + comprimento / 2) / CIRCUNFERENCIA) * 2 * Math.PI
+
+      return {
+        ...item,
+        fracao,
+        ponto,
+        dash,
+        rotacao: (inicioDoTraco / CIRCUNFERENCIA) * 360 - 90,
+        iconeX: CENTRO + RAIO * Math.sin(anguloMeio),
+        iconeY: CENTRO - RAIO * Math.cos(anguloMeio),
+      }
+    })
+  }, [dadosPizza, total])
+
+  const alternar = (categoria: string) => {
+    const mesma = selecionada === categoria
+    setSelecionada(mesma ? null : categoria)
+    setCategoriaAberta(mesma ? null : categoria)
+  }
+
+  const destaque = fatias.find((fatia) => fatia.categoria === selecionada) || null
 
   return (
     <View style={[styles.chartCard, { backgroundColor: theme.card, borderColor: theme.border }]}>
@@ -96,59 +186,124 @@ function GraficoCategoriasCard({
         </View>
       ) : (
         <>
-          <View style={local.donutWrap}>
-            <Svg width={TAMANHO} height={TAMANHO} viewBox={`0 0 ${TAMANHO} ${TAMANHO}`}>
-              <G rotation="0" origin={`${CENTRO}, ${CENTRO}`}>
-                {dadosPizza.length === 1 ? (
+          <View style={local.anelBloco}>
+            <View style={{ width: TAMANHO, height: TAMANHO }}>
+              <Svg width={TAMANHO} height={TAMANHO} viewBox={`0 0 ${TAMANHO} ${TAMANHO}`}>
+                {/* Trilho: o anel inteiro, bem discreto, por baixo das fatias. */}
+                <Circle
+                  cx={CENTRO}
+                  cy={CENTRO}
+                  r={RAIO}
+                  stroke={theme.backgroundSoft}
+                  strokeWidth={LARGURA}
+                  fill="none"
+                />
+
+                {fatias.length === 1 ? (
                   <Circle
                     cx={CENTRO}
                     cy={CENTRO}
-                    r={(RAIO_EXTERNO + RAIO_INTERNO) / 2}
-                    stroke={dadosPizza[0].cor}
-                    strokeWidth={RAIO_EXTERNO - RAIO_INTERNO}
+                    r={RAIO}
+                    stroke={fatias[0].cor}
+                    strokeWidth={LARGURA}
+                    strokeLinecap="round"
+                    strokeDasharray={`${CIRCUNFERENCIA * progresso} ${CIRCUNFERENCIA}`}
+                    rotation={-90}
+                    origin={`${CENTRO}, ${CENTRO}`}
                     fill="none"
                   />
                 ) : (
-                  dadosPizza.map((item) => {
-                    const varredura = totalCategorias > 0 ? (item.valor / totalCategorias) * 360 : 0
-                    const anguloInicial = anguloAtual
-                    const anguloFinal = anguloAtual + varredura
-                    anguloAtual = anguloFinal
+                  fatias.map((fatia) => {
+                    const apagada = selecionada !== null && selecionada !== fatia.categoria
                     return (
-                      <Path
-                        key={item.categoria}
-                        d={createDonutSlicePath(
-                          CENTRO,
-                          CENTRO,
-                          RAIO_EXTERNO,
-                          RAIO_INTERNO,
-                          anguloInicial,
-                          anguloFinal
-                        )}
-                        fill={item.cor}
+                      <Circle
+                        key={fatia.categoria}
+                        cx={CENTRO}
+                        cy={CENTRO}
+                        r={RAIO}
+                        stroke={fatia.cor}
+                        strokeWidth={LARGURA}
+                        strokeLinecap="round"
+                        strokeDasharray={`${fatia.ponto ? fatia.dash : fatia.dash * progresso} ${CIRCUNFERENCIA}`}
+                        rotation={fatia.rotacao}
+                        origin={`${CENTRO}, ${CENTRO}`}
+                        fill="none"
+                        opacity={(apagada ? 0.25 : 1) * (fatia.ponto ? progresso : 1)}
                       />
                     )
                   })
                 )}
-                <Circle cx={CENTRO} cy={CENTRO} r={RAIO_INTERNO - 1} fill={theme.card} />
-              </G>
-            </Svg>
+              </Svg>
 
-            <View style={local.centro} pointerEvents="none">
-              <Text style={[local.centroRotulo, { color: theme.muted }]}>Total</Text>
-              <Text
-                style={[local.centroValor, { color: theme.text }]}
-                numberOfLines={1}
-                adjustsFontSizeToFit
-                minimumFontScale={0.6}
-              >
-                {formatarValorVisivel(totalCategorias)}
-              </Text>
+              {/* Um icone por fatia, no meio dela. */}
+              {fatias.map((fatia, indice) => {
+                if (fatias.length > 1 && fatia.fracao < MINIMO_PARA_ICONE) return null
+                const apagada = selecionada !== null && selecionada !== fatia.categoria
+                const x = fatias.length === 1 ? CENTRO : fatia.iconeX
+                const y = fatias.length === 1 ? CENTRO - RAIO : fatia.iconeY
+
+                return (
+                  <Animated.View
+                    key={`icone-${fatia.categoria}`}
+                    entering={ZoomIn.delay(520 + indice * 70).springify().damping(14)}
+                    style={[local.iconePos, { left: x - 17, top: y - 17, opacity: apagada ? 0.3 : 1 }]}
+                  >
+                    <PressableScale
+                      onPress={() => alternar(fatia.categoria)}
+                      scaleTo={0.88}
+                      accessibilityRole="button"
+                      accessibilityLabel={`Destacar ${fatia.categoria}`}
+                      style={[
+                        local.icone,
+                        { backgroundColor: fatia.cor, borderColor: theme.card },
+                      ]}
+                    >
+                      <Ionicons name={iconeDaCategoria(fatia.categoria)} size={16} color="#FFFFFF" />
+                    </PressableScale>
+                  </Animated.View>
+                )
+              })}
+
+              <View style={local.centro} pointerEvents="none">
+                {destaque ? (
+                  <Animated.View key={destaque.categoria} entering={FadeIn.duration(180)} style={local.centroConteudo}>
+                    <Text style={[local.centroRotulo, { color: destaque.cor }]} numberOfLines={1}>
+                      {destaque.categoria}
+                    </Text>
+                    <Text
+                      style={[local.centroValor, { color: theme.text }]}
+                      numberOfLines={1}
+                      adjustsFontSizeToFit
+                      minimumFontScale={0.6}
+                    >
+                      {formatarValorVisivel(destaque.valor)}
+                    </Text>
+                    <Text style={[local.centroPercentual, { color: theme.muted }]}>
+                      {destaque.percentual.toFixed(0)}% das saídas
+                    </Text>
+                  </Animated.View>
+                ) : (
+                  <View style={local.centroConteudo}>
+                    <Text style={[local.centroRotulo, { color: theme.muted }]}>Total</Text>
+                    <Text
+                      style={[local.centroValor, { color: theme.text }]}
+                      numberOfLines={1}
+                      adjustsFontSizeToFit
+                      minimumFontScale={0.6}
+                    >
+                      {formatarValorVisivel(total)}
+                    </Text>
+                    <Text style={[local.centroPercentual, { color: theme.faint }]}>
+                      {dadosPizza.length} {dadosPizza.length === 1 ? 'categoria' : 'categorias'}
+                    </Text>
+                  </View>
+                )}
+              </View>
             </View>
           </View>
 
           <View style={local.lista}>
-            {dadosPizza.map((item) => {
+            {fatias.map((item) => {
               const proporcao = maiorValor > 0 ? item.valor / maiorValor : 0
               const aberta = categoriaAberta === item.categoria
               const dentro = aberta
@@ -159,17 +314,17 @@ function GraficoCategoriasCard({
 
               return (
                 <View key={item.categoria} style={local.item}>
-                  {/* A seta abre a categoria ali mesmo: o grafico diz quanto
-                      foi para Mercado, e a pergunta seguinte e sempre "no que". */}
                   <PressableScale
-                    onPress={() => setCategoriaAberta(aberta ? null : item.categoria)}
-                    scaleTo={0.99}
+                    onPress={() => alternar(item.categoria)}
+                    scaleTo={0.985}
                     accessibilityRole="button"
                     accessibilityState={{ expanded: aberta }}
                     accessibilityLabel={`${aberta ? 'Fechar' : 'Abrir'} os gastos de ${item.categoria}`}
                     style={local.itemTopo}
                   >
-                    <View style={[local.ponto, { backgroundColor: item.cor }]} />
+                    <View style={[local.itemIcone, { backgroundColor: item.cor }]}>
+                      <Ionicons name={iconeDaCategoria(item.categoria)} size={16} color="#FFFFFF" />
+                    </View>
                     {/* Sem numberOfLines: nome de categoria nunca e cortado */}
                     <Text style={[local.nome, { color: theme.text }]}>{item.categoria}</Text>
                     <Text style={[local.valor, { color: theme.text }]} numberOfLines={1}>
@@ -189,7 +344,10 @@ function GraficoCategoriasCard({
                       <View
                         style={[
                           local.preenchimento,
-                          { width: `${Math.max(3, proporcao * 100)}%`, backgroundColor: item.cor },
+                          {
+                            width: `${Math.max(3, proporcao * 100 * progresso)}%`,
+                            backgroundColor: item.cor,
+                          },
                         ]}
                       />
                     </View>
@@ -199,7 +357,10 @@ function GraficoCategoriasCard({
                   </View>
 
                   {aberta ? (
-                    <View style={[local.dentro, { borderLeftColor: item.cor }]}>
+                    <Animated.View
+                      entering={FadeIn.duration(200)}
+                      style={[local.dentro, { borderLeftColor: item.cor }]}
+                    >
                       {dentro.length === 0 ? (
                         <Text style={[local.dentroVazio, { color: theme.faint }]}>
                           Nada lançado nesta categoria.
@@ -221,7 +382,7 @@ function GraficoCategoriasCard({
                           </View>
                         ))
                       )}
-                    </View>
+                    </Animated.View>
                   ) : null}
                 </View>
               )
@@ -234,42 +395,67 @@ function GraficoCategoriasCard({
 }
 
 const local = StyleSheet.create({
-  seta: {
-    width: 22,
-    height: 22,
-    borderRadius: 999,
+  anelBloco: { alignItems: 'center', marginBottom: 8 },
+  iconePos: { position: 'absolute', width: 34, height: 34 },
+  icone: {
+    width: 34,
+    height: 34,
+    borderRadius: 17,
+    borderWidth: 3,
     alignItems: 'center',
     justifyContent: 'center',
-    flexShrink: 0,
   },
-  dentro: {
-    borderLeftWidth: 2,
-    paddingLeft: 10,
-    marginTop: 10,
-    marginBottom: 2,
-    gap: 8,
+  centro: {
+    position: 'absolute',
+    left: 0,
+    right: 0,
+    top: 0,
+    bottom: 0,
+    alignItems: 'center',
+    justifyContent: 'center',
   },
-  dentroVazio: { fontSize: 11.5, fontWeight: '600' },
+  centroConteudo: { alignItems: 'center', maxWidth: 112 },
+  centroRotulo: {
+    fontSize: 11,
+    fontWeight: '700',
+    letterSpacing: 0.6,
+    textTransform: 'uppercase',
+    marginBottom: 4,
+  },
+  centroValor: { fontSize: 22, fontWeight: '700', letterSpacing: -0.8, maxWidth: 112 },
+  centroPercentual: { fontSize: 11, fontWeight: '600', marginTop: 4 },
+
+  lista: { marginTop: 8, gap: 14 },
+  item: {},
+  itemTopo: { flexDirection: 'row', alignItems: 'center', gap: 10, marginBottom: 8 },
+  itemIcone: {
+    width: 32,
+    height: 32,
+    borderRadius: 16,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  nome: { flex: 1, fontSize: 14, fontWeight: '600', letterSpacing: -0.1 },
+  valor: { fontSize: 14, fontWeight: '700', letterSpacing: -0.3, flexShrink: 0 },
+  seta: {
+    width: 24,
+    height: 24,
+    borderRadius: 12,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  barraLinha: { flexDirection: 'row', alignItems: 'center', gap: 10, paddingLeft: 42 },
+  trilha: { flex: 1, height: 7, borderRadius: 4, overflow: 'hidden' },
+  preenchimento: { height: 7, borderRadius: 4 },
+  percentual: { width: 34, fontSize: 11, fontWeight: '600', textAlign: 'right' },
+
+  dentro: { marginTop: 10, marginLeft: 42, paddingLeft: 12, borderLeftWidth: 3, gap: 8 },
+  dentroVazio: { fontSize: 12, fontWeight: '600' },
   dentroLinha: { flexDirection: 'row', alignItems: 'center', gap: 10 },
   dentroTextos: { flex: 1, minWidth: 0 },
-  dentroNome: { fontSize: 12.5, fontWeight: '700', letterSpacing: -0.2 },
-  dentroDia: { fontSize: 10, fontWeight: '600', marginTop: 1 },
-  dentroValor: { fontSize: 12.5, fontWeight: '800', flexShrink: 0 },
-  donutWrap: { alignItems: 'center', justifyContent: 'center', marginBottom: 6 },
-  centro: { position: 'absolute', alignItems: 'center', justifyContent: 'center', width: 96, paddingHorizontal: 2 },
-  centroRotulo: { fontSize: 10, fontWeight: '700', textTransform: 'uppercase', letterSpacing: 1, marginBottom: 3 },
-  centroValor: { fontSize: 15, fontWeight: '800', letterSpacing: -0.5, textAlign: 'center' },
-
-  lista: { marginTop: 12, gap: 14 },
-  item: { gap: 7 },
-  itemTopo: { flexDirection: 'row', alignItems: 'center', gap: 8 },
-  ponto: { width: 10, height: 10, borderRadius: 999, flexShrink: 0 },
-  nome: { flex: 1, fontSize: 14, fontWeight: '700', letterSpacing: -0.2 },
-  valor: { fontSize: 14, fontWeight: '800', letterSpacing: -0.3, flexShrink: 0 },
-  barraLinha: { flexDirection: 'row', alignItems: 'center', gap: 10 },
-  trilha: { flex: 1, height: 7, borderRadius: 999, overflow: 'hidden' },
-  preenchimento: { height: '100%', borderRadius: 999 },
-  percentual: { fontSize: 11, fontWeight: '700', minWidth: 32, textAlign: 'right' },
+  dentroNome: { fontSize: 13, fontWeight: '600' },
+  dentroDia: { fontSize: 11, fontWeight: '600', marginTop: 1 },
+  dentroValor: { fontSize: 13, fontWeight: '700', flexShrink: 0 },
 })
 
 export default memo(GraficoCategoriasCard)

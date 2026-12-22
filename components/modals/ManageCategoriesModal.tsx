@@ -102,7 +102,7 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderStyle: 'dashed',
   },
-  adicionarTexto: { fontSize: 13, fontWeight: '700' },
+  adicionarTexto: { fontSize: 13, fontWeight: '600' },
   linha: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -113,7 +113,7 @@ const styles = StyleSheet.create({
     borderWidth: 1,
   },
   textos: { flex: 1, minWidth: 0 },
-  nome: { fontSize: 14, fontWeight: '700', letterSpacing: -0.2 },
+  nome: { fontSize: 14, fontWeight: '600', letterSpacing: -0.2 },
   limite: { fontSize: 10.5, fontWeight: '600', marginTop: 2 },
   acoes: { flexDirection: 'row', gap: 7 },
   botao: {

@@ -131,7 +131,7 @@ const styles = StyleSheet.create({
   folhaLinhas: { padding: 11, gap: 7 },
   linhaFalsa: { height: 5, borderRadius: 999 },
 
-  titulo: { fontSize: 16, fontWeight: '800', letterSpacing: -0.3 },
+  titulo: { fontSize: 16, fontWeight: '700', letterSpacing: -0.3 },
   explicacao: {
     fontSize: 12,
     fontWeight: '500',
@@ -152,7 +152,7 @@ const styles = StyleSheet.create({
     borderRadius: 999,
     borderWidth: 1,
   },
-  botaoTexto: { fontSize: 13, fontWeight: '800' },
+  botaoTexto: { fontSize: 13, fontWeight: '700' },
 
   flutuante: {
     position: 'absolute',
@@ -165,5 +165,5 @@ const styles = StyleSheet.create({
     minHeight: 36,
     borderRadius: 999,
   },
-  flutuanteTexto: { fontSize: 12, fontWeight: '800', color: '#FFFFFF' },
+  flutuanteTexto: { fontSize: 12, fontWeight: '700', color: '#FFFFFF' },
 })

@@ -119,7 +119,7 @@ const styles = StyleSheet.create({
     borderRadius: 14,
     borderWidth: 1,
   },
-  texto: { fontSize: 14, fontWeight: '700', letterSpacing: -0.2, flex: 1 },
+  texto: { fontSize: 14, fontWeight: '600', letterSpacing: -0.2, flex: 1 },
 
   grade: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
   celula: {
@@ -132,5 +132,5 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     paddingHorizontal: 4,
   },
-  celulaTexto: { fontSize: 13, fontWeight: '800', letterSpacing: -0.2 },
+  celulaTexto: { fontSize: 13, fontWeight: '700', letterSpacing: -0.2 },
 })

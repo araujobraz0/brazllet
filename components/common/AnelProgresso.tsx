@@ -122,6 +122,6 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     paddingHorizontal: 10,
   },
-  valor: { fontSize: 22, fontWeight: '800', letterSpacing: -0.8 },
-  rotulo: { fontSize: 9, fontWeight: '700', textTransform: 'uppercase', letterSpacing: 0.8, marginTop: 2 },
+  valor: { fontSize: 22, fontWeight: '700', letterSpacing: -0.8 },
+  rotulo: { fontSize: 9, fontWeight: '600', textTransform: 'uppercase', letterSpacing: 0.8, marginTop: 2 },
 })

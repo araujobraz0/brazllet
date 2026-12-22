@@ -97,6 +97,6 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  texto: { fontSize: 10.5, fontWeight: '900', letterSpacing: 0.2, textTransform: 'uppercase' },
-  detalhe: { fontSize: 10.5, fontWeight: '700' },
+  texto: { fontSize: 10.5, fontWeight: '800', letterSpacing: 0.2, textTransform: 'uppercase' },
+  detalhe: { fontSize: 10.5, fontWeight: '600' },
 })

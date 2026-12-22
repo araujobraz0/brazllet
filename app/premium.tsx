@@ -628,10 +628,10 @@ const styles = StyleSheet.create({
     minHeight: 46,
     marginTop: 18,
   },
-  sairTexto: { fontSize: 12.5, fontWeight: '800' },
+  sairTexto: { fontSize: 12.5, fontWeight: '700' },
   flex: { flex: 1 },
   loadingWrap: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: 12 },
-  loadingText: { fontSize: 13.5, fontWeight: '700' },
+  loadingText: { fontSize: 13.5, fontWeight: '600' },
 
   topBar: {
     flexDirection: 'row',
@@ -639,7 +639,7 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     marginBottom: 14,
   },
-  topTitulo: { fontSize: 16, fontWeight: '900', letterSpacing: -0.3 },
+  topTitulo: { fontSize: 16, fontWeight: '800', letterSpacing: -0.3 },
   circulo: {
     width: 42,
     height: 42,
@@ -670,19 +670,19 @@ const styles = StyleSheet.create({
 
   rotulo: {
     fontSize: 11,
-    fontWeight: '800',
+    fontWeight: '700',
     textTransform: 'uppercase',
     letterSpacing: 1,
   },
   rotuloPequeno: {
     fontSize: 10.5,
-    fontWeight: '800',
+    fontWeight: '700',
     textTransform: 'uppercase',
     letterSpacing: 1,
     marginTop: 14,
     marginBottom: 7,
   },
-  titulo: { fontSize: 19, fontWeight: '900', letterSpacing: -0.5, lineHeight: 24, marginTop: 4 },
+  titulo: { fontSize: 19, fontWeight: '800', letterSpacing: -0.5, lineHeight: 24, marginTop: 4 },
   descricao: { fontSize: 13, fontWeight: '600', lineHeight: 19, marginTop: 12 },
 
   selos: { flexDirection: 'row', gap: 8, marginTop: 14 },
@@ -694,18 +694,18 @@ const styles = StyleSheet.create({
     borderWidth: 1,
   },
   seloComIcone: { flexDirection: 'row', alignItems: 'center', gap: 5 },
-  seloTexto: { fontSize: 12.5, fontWeight: '800' },
+  seloTexto: { fontSize: 12.5, fontWeight: '700' },
 
   numeros: { flexDirection: 'row', gap: 8, marginTop: 14 },
   numero: { flex: 1, borderWidth: 1, borderRadius: 16, paddingVertical: 11, paddingHorizontal: 13 },
   numeroRotulo: {
     fontSize: 10,
-    fontWeight: '800',
+    fontWeight: '700',
     textTransform: 'uppercase',
     letterSpacing: 0.9,
     marginBottom: 3,
   },
-  numeroValor: { fontSize: 17, fontWeight: '900', letterSpacing: -0.4 },
+  numeroValor: { fontSize: 17, fontWeight: '800', letterSpacing: -0.4 },
 
   liberados: { marginTop: 12, gap: 10 },
   liberado: { flexDirection: 'row', alignItems: 'center', gap: 11 },
@@ -717,7 +717,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  liberadoTexto: { flex: 1, minWidth: 0, fontSize: 13, fontWeight: '700', lineHeight: 18 },
+  liberadoTexto: { flex: 1, minWidth: 0, fontSize: 13, fontWeight: '600', lineHeight: 18 },
 
   grade: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginTop: 12 },
   recurso: {
@@ -731,7 +731,7 @@ const styles = StyleSheet.create({
     borderRadius: 14,
     paddingHorizontal: 11,
   },
-  recursoTexto: { flex: 1, minWidth: 0, fontSize: 12, fontWeight: '700', lineHeight: 16 },
+  recursoTexto: { flex: 1, minWidth: 0, fontSize: 12, fontWeight: '600', lineHeight: 16 },
 
   botaoPrincipal: {
     flexDirection: 'row',
@@ -744,7 +744,7 @@ const styles = StyleSheet.create({
     marginTop: 4,
     marginBottom: 12,
   },
-  botaoPrincipalTexto: { fontSize: 14.5, fontWeight: '900' },
+  botaoPrincipalTexto: { fontSize: 14.5, fontWeight: '800' },
   botaoSecundario: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -756,7 +756,7 @@ const styles = StyleSheet.create({
     marginTop: 12,
     marginBottom: 4,
   },
-  botaoSecundarioTexto: { fontSize: 13.5, fontWeight: '800' },
+  botaoSecundarioTexto: { fontSize: 13.5, fontWeight: '700' },
 
   qrCaixa: {
     alignSelf: 'center',
@@ -768,7 +768,7 @@ const styles = StyleSheet.create({
   qrImagem: { width: 190, height: 190 },
   pixCaixa: { borderWidth: 1, borderRadius: 14, padding: 12 },
   pixTexto: { fontSize: 11.5, fontWeight: '600', lineHeight: 17 },
-  expira: { fontSize: 11, fontWeight: '700', textAlign: 'center', marginTop: 10 },
+  expira: { fontSize: 11, fontWeight: '600', textAlign: 'center', marginTop: 10 },
 
   // --- popup ---
   modalOverlay: {
@@ -791,7 +791,7 @@ const styles = StyleSheet.create({
     shadowOffset: { width: 0, height: 12 },
     elevation: 10,
   },
-  modalTitle: { fontSize: 17, fontWeight: '900', letterSpacing: -0.3, marginBottom: 7 },
+  modalTitle: { fontSize: 17, fontWeight: '800', letterSpacing: -0.3, marginBottom: 7 },
   modalDescription: { fontSize: 13, fontWeight: '600', lineHeight: 19, marginBottom: 16 },
   modalActions: { flexDirection: 'row', gap: 8 },
   modalBackdropTouch: { ...StyleSheet.absoluteFillObject },
@@ -804,5 +804,5 @@ const styles = StyleSheet.create({
     borderRadius: 14,
     borderWidth: 1,
   },
-  modalActionText: { fontSize: 13.5, fontWeight: '800' },
+  modalActionText: { fontSize: 13.5, fontWeight: '700' },
 })

@@ -104,7 +104,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   textos: { flex: 1, minWidth: 0 },
-  nome: { fontSize: 14, fontWeight: '800', letterSpacing: -0.2 },
+  nome: { fontSize: 14, fontWeight: '700', letterSpacing: -0.2 },
   meta: { fontSize: 11, fontWeight: '500', marginTop: 2 },
   acoes: { flexDirection: 'row', gap: 7 },
   botao: {
